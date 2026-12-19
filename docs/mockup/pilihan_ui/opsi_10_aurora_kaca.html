@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Opsi 10 Aurora Kaca</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+  :root{--canvas:linear-gradient(135deg,#D3F1EA 0%,#E3ECFB 50%,#F1E6F6 100%);--surface:rgba(255,255,255,.68);--t1:#0F2A33;--t2:#46606A;--t3:#6A818A;--border:rgba(255,255,255,.85);--prim:#0E7490;--onPrim:#FFFFFF;
+  --primSoft:rgba(14,116,144,.12);--primSoftT:#0E7490;--side:rgba(255,255,255,.55);--sideT:#46606A;--sideAct:rgba(14,116,144,.14);--sideActT:#0E7490;--chip:#0F2A33;--chipT:#FFFFFF;
+  --input:rgba(255,255,255,.7);--shadow:0 8px 30px rgba(15,42,51,.08);--bw:1px;--ok:#047857;--okSoft:#ECFDF5;--info:#0369A1;--infoSoft:#E0F2FE;--danger:#B91C1C;--dangerSoft:#FEF2F2;
+  --warn:#92400E;--warnSoft:#FEF3C7;--r:14px;--rc:22px}
+  *{box-sizing:border-box;margin:0;font-variant-numeric:tabular-nums}
+  body{background:#E5E9E8;padding:26px 28px;font-family:'Sora',system-ui,sans-serif;color:var(--t1)}
+  .label{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px;font-family:'Plus Jakarta Sans',sans-serif}
+  .lnum{font-size:13px;font-weight:800;color:#0F766E;letter-spacing:.04em}
+  .lname{font-size:26px;font-weight:800;color:#0F172A;letter-spacing:-.02em;margin-top:2px}
+  .ltag{font-size:13.5px;color:#475569;margin-top:3px}
+  .ltags span{display:inline-block;background:#fff;border:1px solid #D5DDDB;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;color:#334155;margin-left:6px}
+  .frame{width:1180px;height:740px;border:12px solid #131E22;border-radius:30px;overflow:hidden;display:flex;background:var(--canvas);box-shadow:0 20px 50px rgba(0,0,0,.12)}
+  .frame.top{flex-direction:column}
+  .ic{flex-shrink:0}
+  .mono{font-family:ui-monospace,'Cascadia Mono',monospace;font-size:11.5px;letter-spacing:.02em}
+  .s-ok{background:var(--okSoft);color:var(--ok)} .s-info{background:var(--infoSoft);color:var(--info)} .s-danger{background:var(--dangerSoft);color:var(--danger)}
+  .s-warn{background:var(--warnSoft);color:var(--warn)} .s-prim{background:var(--primSoft);color:var(--primSoftT)}
+  .badge{display:inline-block;padding:3px 8px;border-radius:calc(var(--r)*.55);font-size:11px;font-weight:700;white-space:nowrap}
+  .badge.strong{font-weight:800;letter-spacing:.02em;font-size:10px}
+  .gav{border-radius:calc(var(--r)*.9);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0}
+  /* sidebar */
+  .side{width:226px;background:var(--side);border-right:var(--bw) solid var(--border);padding:18px 12px;display:flex;flex-direction:column;color:var(--sideT)}
+  .brand{display:flex;align-items:center;gap:10px;padding:2px 8px 16px}
+  .logo{width:36px;height:36px;border-radius:calc(var(--r)*.8);background:var(--prim);color:var(--onPrim);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;flex-shrink:0}
+  .bn{font-weight:800;font-size:14.5px;color:var(--t1);font-family:'Sora',system-ui,sans-serif}
+  .side .bn{color:inherit} .side .brand .bn{color:var(--t1)}
+  .bs{font-size:11px;opacity:.75}
+  .grp{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;opacity:.7;padding:12px 10px 6px}
+  .nav{display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:var(--r);font-size:13.5px;font-weight:600;margin-bottom:2px}
+  .nav .nl{flex:1}
+  .nav.act{background:var(--sideAct);color:var(--sideActT);font-weight:800}
+  .cnt{font-size:11.5px;font-weight:700;opacity:.85}
+  .soon{font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;border:1px solid currentColor;opacity:.6}
+  .me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px;border-radius:var(--r);border:var(--bw) solid var(--border)}
+  .uav{width:34px;height:34px;border-radius:calc(var(--r)*.8);background:var(--primSoft);color:var(--primSoftT);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12.5px;flex-shrink:0}
+  .un{font-weight:700;font-size:13px;color:var(--t1)} .ur{font-size:11px;opacity:.75}
+  /* rail */
+  .rail{width:78px;background:var(--side);border-right:var(--bw) solid var(--border);display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 0;color:var(--sideT)}
+  .rail .logo{margin-bottom:10px}
+  .ri{width:48px;height:48px;border-radius:var(--r);display:flex;align-items:center;justify-content:center}
+  .ri.act{background:var(--sideAct);color:var(--sideActT)}
+  .rsep{width:30px;height:1px;background:currentColor;opacity:.25;margin:4px 0}
+  /* top nav */
+  .topnav{height:62px;background:var(--surface);border-bottom:var(--bw) solid var(--border);display:flex;align-items:center;gap:26px;padding:0 22px}
+  .topnav .brand{padding:0}
+  .tabs{display:flex;gap:6px;flex:1}
+  .tab{padding:8px 14px;border-radius:var(--r);font-size:13.5px;font-weight:600;color:var(--t2)}
+  .tab.act{background:var(--sideAct);color:var(--sideActT);font-weight:800}
+  .tright{display:flex;align-items:center;gap:10px}
+  .ptitle{display:flex;justify-content:space-between;align-items:center}
+  /* main */
+  .main{flex:1;display:flex;flex-direction:column;min-width:0}
+  .topbar{height:66px;background:var(--surface);border-bottom:var(--bw) solid var(--border);padding:0 22px;display:flex;align-items:center;justify-content:space-between}
+  .tt{font-size:19px;font-weight:800;letter-spacing:-.01em;font-family:'Sora',system-ui,sans-serif}
+  .ts{font-size:12px;color:var(--t2);margin-top:2px}
+  .pills{display:flex;gap:8px}
+  .pill{padding:6px 12px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+  .p-ok{background:var(--okSoft);color:var(--ok)} .p-warn{background:var(--warnSoft);color:var(--warn)}
+  .content{flex:1;padding:18px 22px;display:flex;flex-direction:column;gap:12px;min-height:0}
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .metric{background:var(--surface);border:var(--bw) solid var(--border);border-radius:var(--rc);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:var(--shadow)}
+  .metric.act{outline:2px solid var(--prim);outline-offset:-2px}
+  .ml{font-size:12px;font-weight:600;color:var(--t2)} .mv{font-size:23px;font-weight:800;margin-top:1px;font-family:'Sora',system-ui,sans-serif}
+  .mi{width:40px;height:40px;border-radius:var(--r);display:flex;align-items:center;justify-content:center}
+  .cmd{display:flex;gap:10px;align-items:center}
+  .search{flex:1;display:flex;align-items:center;gap:10px;background:var(--input);border:var(--bw) solid var(--border);border-radius:var(--r);padding:11px 14px;font-size:13.5px;color:var(--t3);box-shadow:var(--shadow)}
+  .btn{display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:var(--r);font-size:13.5px;font-weight:700;white-space:nowrap;border:var(--bw) solid var(--border)}
+  .btn.sec{background:var(--surface);color:var(--t1);box-shadow:var(--shadow)}
+  .btn.pri{background:var(--prim);color:var(--onPrim);border-color:transparent;box-shadow:var(--shadow)}
+  .chips{display:flex;gap:8px}
+  .chip{padding:7px 14px;border-radius:999px;font-size:12px;font-weight:700;color:var(--t2);background:var(--surface);border:var(--bw) solid var(--border)}
+  .chip.act{background:var(--chip);color:var(--chipT);border-color:var(--chip)}
+  .card{background:var(--surface);border:var(--bw) solid var(--border);border-radius:var(--rc);box-shadow:var(--shadow);overflow:hidden}
+  .list{flex:1;min-height:0}
+  .th,.tr{display:grid;grid-template-columns:2.4fr 1.15fr 1.1fr .7fr .9fr;align-items:center;padding:0 18px}
+  .th{height:38px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--t3);border-bottom:var(--bw) solid var(--border)}
+  .tr{height:55px;border-bottom:1px solid var(--border)}
+  .tr:last-child{border-bottom:none}
+  .pc{display:flex;align-items:center;gap:12px;min-width:0}
+  .pn{font-weight:700;font-size:13.5px;white-space:nowrap}
+  .pn.big{font-size:15.5px;white-space:normal;line-height:1.3;margin-top:12px}
+  .pb{font-size:11.5px;color:var(--t3);margin-top:3px}
+  .kk{font-size:12.5px;font-weight:700} .km{font-size:11px;color:var(--t3);margin-top:1px}
+  .rak{font-size:11.5px;font-weight:700;color:var(--t2);border:1px solid var(--border);padding:3px 9px;border-radius:calc(var(--r)*.6)}
+  .pr{text-align:right} .pv{font-size:15px;font-weight:800;font-family:'Sora',system-ui,sans-serif} .pm{font-size:11px;color:var(--t3)}
+  .rows .row{display:flex;align-items:center;gap:14px;padding:0 20px;height:66px;border-bottom:1px solid var(--border)}
+  .rows .row:last-child{border-bottom:none}
+  .rmain{flex:1;min-width:0} .rmeta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--t2);margin-top:5px}
+  .dot{opacity:.5}
+  .grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:12px;min-height:0}
+  .gcard{background:var(--surface);border:var(--bw) solid var(--border);border-radius:var(--rc);box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column}
+  .gtop{display:flex;justify-content:space-between;align-items:flex-start}
+  .gfoot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;padding-top:10px}
+  .gfoot .pv{font-size:20px;color:var(--prim)}
+  
+  
+  .frame{background:var(--canvas)} .side,.topbar,.card,.gcard,.metric,.search,.btn.sec,.chip{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)} .topbar{background:rgba(255,255,255,.45)}
+  </style></head><body>
+  <div class="label"><div><div class="lnum">PILIHAN 10</div><div class="lname">Aurora Kaca</div><div class="ltag">Latar gradasi lembut dengan panel kaca buram, paling "wah" dan kekinian</div></div>
+  <div class="ltags"><span>Terang</span><span>Efek kaca</span><span>Grid kartu</span></div></div>
+  <div class="frame "><aside class="side">
+    <div class="brand"><div class="logo">+</div><div><div class="bn">Apotek Sehat</div><div class="bs">Outlet Utama</div></div></div>
+    <div class="grp">Master</div>
+    <div class="nav act"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 20.5 3.5 13.5a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7Z"/><path d="m8.5 8.5 7 7"/></svg><span class="nl">Katalog Obat</span><span class="cnt">348</span></div>
+    <div class="nav "><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><span class="nl">Supplier / PBF</span><span class="cnt">3</span></div>
+    <div class="nav "><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 5.5a3 3 0 0 1 0 5.8M17.5 19a5 5 0 0 0-2.2-4.2"/></svg><span class="nl">Pengguna & PIN</span></div>
+    <div class="grp">Segera hadir</div>
+    <div class="nav "><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span class="nl">Stok & Batch</span><span class="soon">Mg 2</span></div>
+    <div class="nav "><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 10.5h10.6L20 7H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg><span class="nl">Kasir</span><span class="soon">Mg 4</span></div>
+    <div class="nav "><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg><span class="nl">Kas & Shift</span><span class="soon">Mg 5</span></div>
+    <div class="me"><div class="uav">RN</div><div><div class="un">Rina Putri</div><div class="ur">Pegawai &middot; Ganti</div></div></div>
+  </aside><div class="main"><div class="topbar"><div><div class="tt">Katalog Obat</div><div class="ts">Satuan stok: strip &middot; Scan barcode kapan saja untuk mencari atau menambah obat</div></div>
+    <div class="pills"><span class="pill p-ok">Scanner Bluetooth siap</span><span class="pill p-warn">Offline &middot; 2 perubahan tersimpan</span></div></div><div class="content"><div class="metrics"><div class="metric act"><div><div class="ml">Semua jenis barang</div><div class="mv">348</div></div><div class="mi s-prim"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 20.5 3.5 13.5a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7Z"/><path d="m8.5 8.5 7 7"/></svg></div></div><div class="metric "><div><div class="ml">Obat keras &middot; wajib resep</div><div class="mv">64</div></div><div class="mi s-danger"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 20.5 3.5 13.5a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7Z"/><path d="m8.5 8.5 7 7"/></svg></div></div><div class="metric "><div><div class="ml">Belum ada barcode pabrik</div><div class="mv">12</div></div><div class="mi s-warn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><path d="M8 9v6M11 9v6M14 9v6"/></svg></div></div></div><div class="cmd"><div class="search"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>Cari nama obat, rak, atau scan barcode...</span></div>
+    <div class="btn sec"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><path d="M8 9v6M11 9v6M14 9v6"/></svg>Scan Kamera</div><div class="btn pri"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Tambah Obat</div></div><div class="chips"><span class="chip act">Semua</span><span class="chip ">Obat Bebas</span><span class="chip ">Bebas Terbatas</span><span class="chip ">Obat Keras</span><span class="chip ">Suplemen</span><span class="chip ">Alat Kesehatan</span></div><div class="grid"><div class="gcard"><div class="gtop"><div class="gav s-ok" style="width:46px;height:46px">OB</div><span class="badge s-ok">Obat Bebas</span></div>
+    <div class="pn big">Paracetamol 500 mg Tablet</div><div class="pb"><span class="mono">8999999001018</span></div>
+    <div class="gfoot"><div><div class="kk">1 box = 10 strip</div><div class="km">Rak A-01</div></div><div class="pv">Rp4.500</div></div></div><div class="gcard"><div class="gtop"><div class="gav s-danger" style="width:46px;height:46px">Rx</div><span class="badge s-danger">Obat Keras</span></div>
+    <div class="pn big">Amoxicillin 500 mg Kapsul</div><div class="pb"><span class="badge s-danger strong">WAJIB RESEP</span> <span class="mono">8999999001025</span></div>
+    <div class="gfoot"><div><div class="kk">1 box = 10 strip</div><div class="km">Rak K-03</div></div><div class="pv">Rp8.500</div></div></div><div class="gcard"><div class="gtop"><div class="gav s-prim" style="width:46px;height:46px">SP</div><span class="badge s-prim">Suplemen</span></div>
+    <div class="pn big">Vitamin C 1000 mg</div><div class="pb"><span class="mono">8999999001032</span></div>
+    <div class="gfoot"><div><div class="kk">1 box = 3 strip</div><div class="km">Rak S-02</div></div><div class="pv">Rp12.000</div></div></div><div class="gcard"><div class="gtop"><div class="gav s-info" style="width:46px;height:46px">BT</div><span class="badge s-info">Bebas Terbatas</span></div>
+    <div class="pn big">Cetirizine HCl 10 mg</div><div class="pb"><span class="mono">8999999001056</span></div>
+    <div class="gfoot"><div><div class="kk">1 box = 10 strip</div><div class="km">Rak B-04</div></div><div class="pv">Rp6.500</div></div></div><div class="gcard"><div class="gtop"><div class="gav s-ok" style="width:46px;height:46px">OB</div><span class="badge s-ok">Obat Bebas</span></div>
+    <div class="pn big">Antasida Doen Tablet</div><div class="pb"><span class="mono">8999999001049</span></div>
+    <div class="gfoot"><div><div class="kk">1 box = 10 strip</div><div class="km">Rak A-03</div></div><div class="pv">Rp3.000</div></div></div><div class="gcard"><div class="gtop"><div class="gav s-warn" style="width:46px;height:46px">AK</div><span class="badge s-warn">Alat Kesehatan</span></div>
+    <div class="pn big">Kasa Steril 16x16</div><div class="pb"><span class="badge s-warn">Kode internal APT-261216-0006</span></div>
+    <div class="gfoot"><div><div class="kk">1 box = 10 pak</div><div class="km">Rak D-01</div></div><div class="pv">Rp9.500</div></div></div></div></div></div></div></body></html>

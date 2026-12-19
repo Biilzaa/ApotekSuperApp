@@ -1,0 +1,82 @@
+[
+  {
+    "id": "01",
+    "name": "Etalase Terakota",
+    "slug": "etalase_terakota",
+    "status": "pengganti_baru",
+    "tagline": "Split 2 panel hangat: kartu obat di kiri, detail cepat & cetak label langsung di kanan",
+    "tags": ["Terang hangat", "Split detail", "Kartu taktil"]
+  },
+  {
+    "id": "02",
+    "name": "Apotek Pop",
+    "slug": "apotek_pop",
+    "status": "pengganti_baru",
+    "tagline": "Gaya Swiss editorial modern dengan nomor rak ekstra besar agar dicari dalam setengah detik",
+    "tags": ["Terang tajam", "Swiss editorial", "Fokus rak"]
+  },
+  {
+    "id": "03",
+    "name": "Gelap Zamrud",
+    "slug": "gelap_zamrud",
+    "status": "pengganti_baru",
+    "tagline": "Mode gelap taktil berbasis kartu matte dengan dock melayang di bawah untuk shift malam",
+    "tags": ["Mode gelap", "Dock bawah", "Kartu matte"]
+  },
+  {
+    "id": "04",
+    "name": "Lembut Keramik",
+    "slug": "lembut_keramik",
+    "status": "pengganti_baru",
+    "tagline": "Sentuhan alat medis modern ala Braun/Apple: bingkai ganda halus, porselen sejuk, tombol empuk",
+    "tags": ["Terang sejuk", "Bingkai ganda", "Grid kartu"]
+  },
+  {
+    "id": "05",
+    "name": "Lajur Golongan",
+    "slug": "lajur_golongan",
+    "status": "pengganti_baru",
+    "tagline": "Tampilan 3 lajur seperti rak fisik apotek: Obat Bebas, Obat Keras (Resep), dan Suplemen/Alkes",
+    "tags": ["Terang biru-es", "Lajur rak", "Anti salah ambil"]
+  },
+  {
+    "id": "06",
+    "name": "Kartu Taktil",
+    "slug": "kartu_taktil",
+    "status": "dipertahankan",
+    "tagline": "Kartu obat besar seperti etalase, sangat mudah disentuh jari di tablet",
+    "tags": ["Terang", "Rail hijau tua", "Grid kartu"]
+  },
+  {
+    "id": "07",
+    "name": "Tegas Kontras",
+    "slug": "tegas_kontras",
+    "status": "dipertahankan",
+    "tagline": "Garis tebal, bayangan keras, kuning-hitam; berani dan sangat jelas dibaca",
+    "tags": ["Terang", "Garis tebal", "Berani"]
+  },
+  {
+    "id": "08",
+    "name": "Pastel Ramah",
+    "slug": "pastel_ramah",
+    "status": "dipertahankan",
+    "tagline": "Ungu-lavender lembut dan sudut membulat, ramah dan tidak menegangkan",
+    "tags": ["Terang", "Menu atas pil", "Grid kartu"]
+  },
+  {
+    "id": "09",
+    "name": "Kertas Resep",
+    "slug": "kertas_resep",
+    "status": "pengganti_baru",
+    "tagline": "Estetika apotek butik Jepang/Skandinavia: kertas gading, tinta hijau pinus, kartu bergaya etiket obat",
+    "tags": ["Kertas gading", "Etiket obat", "Tipografi editorial"]
+  },
+  {
+    "id": "10",
+    "name": "Aurora Kaca",
+    "slug": "aurora_kaca",
+    "status": "dipertahankan",
+    "tagline": "Latar gradasi lembut dengan panel kaca buram, paling \"wah\" dan kekinian",
+    "tags": ["Terang", "Efek kaca", "Grid kartu"]
+  }
+]

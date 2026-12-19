@@ -1,0 +1,20 @@
+# Agen lokal, symlink skill, dan dependensi plugin
+.agents/
+.superpowers/
+
+# Lingkungan & rahasia
+.env
+.env.*
+*.local
+
+# Sistem operasi & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build & cache Flutter/Dart di root
+build/
+.dart_tool/

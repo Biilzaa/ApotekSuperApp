@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Opsi 03 Gelap Zamrud</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #101315;
+    --card: #181C20;
+    --card-elev: #1F252A;
+    --border: #272D33;
+    --border-soft: #22282E;
+    --t1: #F1F5F4;
+    --t2: #A6B4B8;
+    --t3: #859499;
+    --emerald: #2DD4BF;
+    --on-emerald: #04201C;
+    --emerald-soft: rgba(45, 212, 191, .13);
+    --danger: #FCA5A5;
+    --danger-edge: #F87171;
+    --danger-soft: rgba(248, 113, 113, .14);
+    --danger-border: rgba(248, 113, 113, .36);
+    --info: #93C5FD;
+    --info-soft: rgba(96, 165, 250, .14);
+    --warn: #FCD34D;
+    --warn-soft: rgba(251, 191, 36, .13);
+    --ok: #6EE7B7;
+    --ok-soft: rgba(52, 211, 153, .13);
+  }
+
+  * { box-sizing: border-box; margin: 0; font-variant-numeric: tabular-nums; }
+
+  body {
+    background: #E5E9E8;
+    padding: 26px 28px;
+    font-family: 'Manrope', system-ui, sans-serif;
+    color: var(--t1);
+  }
+
+  /* Outer showcase header */
+  .label {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 16px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  .lnum { font-size: 13px; font-weight: 800; color: #0F766E; letter-spacing: .04em; }
+  .lname { font-size: 26px; font-weight: 800; color: #0F172A; letter-spacing: -.02em; margin-top: 2px; }
+  .ltag { font-size: 13.5px; color: #475569; margin-top: 3px; }
+  .ltags span {
+    display: inline-block;
+    background: #FFFFFF;
+    border: 1px solid #D5DDDB;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+    margin-left: 6px;
+  }
+
+  /* Tablet Frame */
+  .frame {
+    width: 1180px;
+    height: 740px;
+    border: 12px solid #131E22;
+    border-radius: 30px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .16);
+    position: relative;
+  }
+
+  .ic { flex-shrink: 0; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+  /* Top Compact Header */
+  .topbar {
+    height: 60px;
+    padding: 0 26px;
+    border-bottom: 1px solid var(--border-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .tb-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--card-elev);
+    border: 1px solid var(--border);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07);
+    color: var(--emerald);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tb-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--t1);
+    letter-spacing: -.015em;
+  }
+  .tb-sub {
+    font-size: 12px;
+    color: var(--t3);
+    font-weight: 600;
+  }
+  .tb-right {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .pill-ok { background: var(--emerald-soft); color: var(--emerald); }
+  .pill-warn { background: var(--warn-soft); color: var(--warn); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .uav {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--card-elev);
+    border: 1px solid var(--border);
+    color: var(--t1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  /* Main Content (reserves space at bottom for floating dock) */
+  .main {
+    flex: 1;
+    min-height: 0;
+    padding: 16px 26px 86px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  /* Command Row */
+  .cmd {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .search {
+    flex: 1;
+    height: 46px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
+    border-radius: 13px;
+    padding: 0 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    color: var(--t3);
+  }
+  .btn {
+    height: 46px;
+    padding: 0 17px;
+    border-radius: 13px;
+    font-size: 13.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  .btn-sec {
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+    color: var(--t1);
+  }
+  .btn-pri {
+    background: var(--emerald);
+    border: 1px solid transparent;
+    color: var(--on-emerald);
+  }
+
+  /* Filter Chips + Summary */
+  .filter-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .chips {
+    display: flex;
+    gap: 8px;
+  }
+  .chip {
+    padding: 7px 14px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--t2);
+  }
+  .chip.act {
+    background: var(--emerald-soft);
+    border-color: rgba(45, 212, 191, .42);
+    color: var(--emerald);
+  }
+  .summary {
+    font-size: 12px;
+    color: var(--t3);
+    font-weight: 600;
+  }
+  .summary strong { color: var(--t2); font-weight: 700; }
+
+  /* 3-Column Matte Card Grid */
+  .grid {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+    border-radius: 18px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+  .card.rx-card {
+    border-color: var(--danger-border);
+    border-left: 3.5px solid var(--danger-edge);
+    background: linear-gradient(135deg, #211B1D 0%, #181C20 48%);
+  }
+
+  .c-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .cat {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  .cat-ob { background: var(--ok-soft); color: var(--ok); }
+  .cat-rx { background: var(--danger-soft); color: var(--danger); }
+  .cat-sp { background: var(--emerald-soft); color: var(--emerald); }
+  .cat-bt { background: var(--info-soft); color: var(--info); }
+  .cat-ak { background: var(--warn-soft); color: var(--warn); }
+
+  .rak {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--t2);
+    background: var(--card-elev);
+    border: 1px solid var(--border);
+    padding: 4px 9px;
+    border-radius: 7px;
+  }
+
+  .c-mid {
+    margin-top: 12px;
+  }
+  .dname {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--t1);
+    line-height: 1.25;
+    letter-spacing: -.01em;
+  }
+  .dcode-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 7px;
+    flex-wrap: wrap;
+  }
+  .dbarcode {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--t3);
+  }
+  .rx-tag {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    background: rgba(248, 113, 113, .22);
+    border: 1px solid var(--danger-border);
+    color: var(--danger);
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+  .int-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    background: var(--warn-soft);
+    color: var(--warn);
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+
+  .c-foot {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .pack {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--t2);
+  }
+  .price-col { text-align: right; }
+  .price {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--t1);
+    line-height: 1;
+    letter-spacing: -.02em;
+  }
+  .unit {
+    font-size: 11px;
+    color: var(--t3);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  /* Bottom Floating Dock (Single glass/elevated surface) */
+  .dock {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(28, 34, 39, .94);
+    backdrop-filter: blur(12px);
+    border: 1px solid #323B43;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, .52), inset 0 1px 0 rgba(255, 255, 255, .09);
+    border-radius: 18px;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .ditem {
+    height: 44px;
+    padding: 0 15px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--t2);
+    white-space: nowrap;
+  }
+  .ditem.act {
+    background: var(--emerald);
+    color: var(--on-emerald);
+    font-weight: 800;
+  }
+  .ditem.soon {
+    color: var(--t3);
+    opacity: .72;
+  }
+  .dtag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, .06);
+    color: var(--t3);
+  }
+  .dsep {
+    width: 1px;
+    height: 24px;
+    background: #303840;
+    margin: 0 4px;
+  }
+</style>
+</head>
+<body>
+  <div class="label">
+    <div>
+      <div class="lnum">PILIHAN 03</div>
+      <div class="lname">Gelap Zamrud</div>
+      <div class="ltag">Mode gelap taktil berbasis kartu matte dengan dock melayang di bawah untuk shift malam</div>
+    </div>
+    <div class="ltags">
+      <span>Mode gelap</span>
+      <span>Dock bawah</span>
+      <span>Kartu matte</span>
+    </div>
+  </div>
+
+  <div class="frame">
+    <!-- Compact Dark Top Bar -->
+    <header class="topbar">
+      <div class="tb-left">
+        <div class="brand-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+        <div>
+          <div class="tb-title">Katalog Obat</div>
+          <div class="tb-sub">Apotek Sehat &middot; Shift malam &middot; Satuan strip</div>
+        </div>
+      </div>
+      <div class="tb-right">
+        <span class="pill pill-ok"><span class="dot"></span>Scanner Bluetooth siap</span>
+        <span class="pill pill-warn">Offline &middot; 2 tersimpan</span>
+        <div class="uav">RN</div>
+      </div>
+    </header>
+
+    <!-- Full-Width Content -->
+    <main class="main">
+      <div class="cmd">
+        <div class="search">
+          <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <span>Cari nama obat, lokasi rak, atau scan barcode...</span>
+        </div>
+        <div class="btn btn-sec">
+          <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><path d="M8 9v6M11 9v6M14 9v6"/></svg>
+          <span>Scan Kamera</span>
+        </div>
+        <div class="btn btn-pri">
+          <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Tambah Obat</span>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="chips">
+          <span class="chip act">Semua</span>
+          <span class="chip">Obat Bebas</span>
+          <span class="chip">Bebas Terbatas</span>
+          <span class="chip">Obat Keras</span>
+          <span class="chip">Suplemen</span>
+          <span class="chip">Alat Kesehatan</span>
+        </div>
+        <div class="summary">
+          <strong>348</strong> barang &middot; <strong>64</strong> wajib resep &middot; <strong>12</strong> kode internal
+        </div>
+      </div>
+
+      <!-- 3-Column Matte Card Grid -->
+      <section class="grid">
+        <!-- Card 1 -->
+        <article class="card">
+          <div class="c-top">
+            <span class="cat cat-ob">Obat Bebas</span>
+            <span class="rak">Rak A-01</span>
+          </div>
+          <div class="c-mid">
+            <div class="dname">Paracetamol 500 mg Tablet</div>
+            <div class="dcode-row">
+              <span class="dbarcode">8999999001018</span>
+            </div>
+          </div>
+          <div class="c-foot">
+            <span class="pack">1 box = 10 strip</span>
+            <div class="price-col">
+              <div class="price">Rp4.500</div>
+              <div class="unit">per strip</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 (Prescription with soft red edge & badge) -->
+        <article class="card rx-card">
+          <div class="c-top">
+            <span class="cat cat-rx">Obat Keras</span>
+            <span class="rak">Rak K-03</span>
+          </div>
+          <div class="c-mid">
+            <div class="dname">Amoxicillin 500 mg Kapsul</div>
+            <div class="dcode-row">
+              <span class="rx-tag">WAJIB RESEP</span>
+              <span class="dbarcode">8999999001025</span>
+            </div>
+          </div>
+          <div class="c-foot">
+            <span class="pack">1 box = 10 strip</span>
+            <div class="price-col">
+              <div class="price">Rp8.500</div>
+              <div class="unit">per strip</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card">
+          <div class="c-top">
+            <span class="cat cat-sp">Suplemen</span>
+            <span class="rak">Rak S-02</span>
+          </div>
+          <div class="c-mid">
+            <div class="dname">Vitamin C 1000 mg</div>
+            <div class="dcode-row">
+              <span class="dbarcode">8999999001032</span>
+            </div>
+          </div>
+          <div class="c-foot">
+            <span class="pack">1 box = 3 strip</span>
+            <div class="price-col">
+              <div class="price">Rp12.000</div>
+              <div class="unit">per strip</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="card">
+          <div class="c-top">
+            <span class="cat cat-bt">Bebas Terbatas</span>
+            <span class="rak">Rak B-04</span>
+          </div>
+          <div class="c-mid">
+            <div class="dname">Cetirizine HCl 10 mg</div>
+            <div class="dcode-row">
+              <span class="dbarcode">8999999001056</span>
+            </div>
+          </div>
+          <div class="c-foot">
+            <span class="pack">1 box = 10 strip</span>
+            <div class="price-col">
+              <div class="price">Rp6.500</div>
+              <div class="unit">per strip</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="card">
+          <div class="c-top">
+            <span class="cat cat-ob">Obat Bebas</span>
+            <span class="rak">Rak A-03</span>
+          </div>
+          <div class="c-mid">
+            <div class="dname">Antasida Doen Tablet</div>
+            <div class="dcode-row">
+              <span class="dbarcode">8999999001049</span>
+            </div>
+          </div>
+          <div class="c-foot">
+            <span class="pack">1 box = 10 strip</span>
+            <div class="price-col">
+              <div class="price">Rp3.000</div>
+              <div class="unit">per strip</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="card">
+          <div class="c-top">
+            <span class="cat cat-ak">Alat Kesehatan</span>
+            <span class="rak">Rak D-01</span>
+          </div>
+          <div class="c-mid">
+            <div class="dname">Kasa Steril 16x16</div>
+            <div class="dcode-row">
+              <span class="int-tag">Kode internal APT-261216-0006</span>
+            </div>
+          </div>
+          <div class="c-foot">
+            <span class="pack">1 box = 10 pak</span>
+            <div class="price-col">
+              <div class="price">Rp9.500</div>
+              <div class="unit">per pak</div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Bottom Floating Dock -->
+    <nav class="dock" aria-label="Navigasi utama">
+      <div class="ditem act">
+        <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 20.5 3.5 13.5a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+        <span>Katalog Obat</span>
+      </div>
+      <div class="ditem">
+        <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>
+        <span>Supplier</span>
+      </div>
+      <div class="ditem">
+        <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 5.5a3 3 0 0 1 0 5.8M17.5 19a5 5 0 0 0-2.2-4.2"/></svg>
+        <span>Pengguna</span>
+      </div>
+      <div class="dsep"></div>
+      <div class="ditem soon">
+        <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg>
+        <span>Stok</span>
+        <span class="dtag">Mg 2</span>
+      </div>
+      <div class="ditem soon">
+        <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 10.5h10.6L20 7H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg>
+        <span>Kasir</span>
+        <span class="dtag">Mg 4</span>
+      </div>
+    </nav>
+  </div>
+</body>
+</html>

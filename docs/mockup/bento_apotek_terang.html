@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apotek Sehat — Bento Taktil Farmasi (Mode Terang)</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Mode Terang Hangat - Nyaman untuk Shift Apotek 8+ Jam */
+      --paper: #FDFDFB;
+      --paper-subtle: #F6F6F2;
+      --card: #FFFFFF;
+      --ink: #18181B;
+      --ink-2: #52525B;
+      --line-soft: #E4E4DF;
+      --line-mid: #D0D0C8;
+
+      /* Pastel Taktil per Golongan & Status */
+      --mint: #A7F3D0;
+      --mint-soft: #ECFDF5;
+      --mint-line: #6EE7B7;
+      --sky: #BAE6FD;
+      --sky-soft: #F0F9FF;
+      --sky-line: #7DD3FC;
+      --butter: #FDE68A;
+      --butter-soft: #FFFBEB;
+      --butter-line: #FCD34D;
+      --peach: #FED7AA;
+      --peach-soft: #FFF7ED;
+      --peach-line: #FDBA74;
+      --rose: #FECDD3;
+      --rose-soft: #FFF1F2;
+      --rose-line: #FDA4AF;
+
+      /* Warna Semantik Kontras Tinggi (WCAG AA >= 4.5:1) */
+      --teal: #0F766E;
+      --cobalt: #0369A1;
+      --amber: #92400E;
+      --crimson: #BE123C;
+
+      /* Bayangan Taktil Bertingkat (Tegas di elemen utama, tenang di isi) */
+      --shadow-main: 3px 3px 0px #18181B;
+      --shadow-sm: 2px 2px 0px #18181B;
+      --shadow-soft: 0 2px 8px rgba(24, 24, 27, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    .stripe-pattern {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 4px,
+        rgba(24, 24, 27, 0.06) 4px,
+        rgba(24, 24, 27, 0.06) 8px
+      );
+    }
+
+    /* Top Bar Navigasi Taktil */
+    header.topbar {
+      background: var(--card);
+      border-bottom: 2px solid var(--ink);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--mint);
+      border: 2px solid var(--ink);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-2);
+      margin-top: 2px;
+    }
+
+    nav.menu {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-left: 16px;
+      border-left: 1.5px solid var(--line-mid);
+    }
+
+    .nav-item {
+      padding: 7px 13px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+      text-decoration: none;
+      border: 1.5px solid transparent;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+
+    .nav-item:hover {
+      background: var(--paper-subtle);
+      color: var(--ink);
+    }
+
+    .nav-item.active {
+      background: var(--sky);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1.5px solid var(--ink);
+      white-space: nowrap;
+    }
+
+    .status-pill.ok {
+      background: var(--mint-soft);
+      color: var(--teal);
+    }
+
+    .status-pill.warn {
+      background: var(--butter-soft);
+      color: var(--amber);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-left: 6px;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--peach);
+      border: 2px solid var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .user-name {
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .user-role {
+      font-size: 10.5px;
+      color: var(--ink-2);
+      font-weight: 600;
+    }
+
+    /* Bar Komando: Judul, Cari/Scan, Aksi Utama */
+    .command-bar {
+      padding: 18px 24px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .page-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-top: 2px;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      max-width: 680px;
+      justify-content: flex-end;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 380px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-2);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px 0 38px;
+      border-radius: 13px;
+      border: 2px solid var(--ink);
+      background: var(--card);
+      box-shadow: var(--shadow-sm);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: var(--ink-2);
+      font-weight: 500;
+    }
+
+    .search-input:focus {
+      background: #FFFFFF;
+      border-color: var(--teal);
+      box-shadow: 2px 2px 0px var(--teal);
+    }
+
+    .btn {
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 13px;
+      border: 2px solid var(--ink);
+      box-shadow: var(--shadow-sm);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: translate(1px, 1px);
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--ink);
+    }
+
+    .btn-primary {
+      background: var(--mint);
+      color: var(--ink);
+    }
+
+    /* Filter Golongan Obat + Draft Saran Belanja */
+    .filter-row {
+      padding: 0 24px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line-mid);
+      background: var(--card);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--ink);
+    }
+
+    .pill-btn.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border: 2px solid var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1px solid rgba(24, 24, 27, 0.35);
+    }
+
+    .po-badge {
+      padding: 7px 14px;
+      border-radius: 12px;
+      background: var(--butter);
+      border: 2px solid var(--ink);
+      box-shadow: var(--shadow-sm);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    /* Grid Bento 3 Kolom Utama */
+    main.bento-grid {
+      padding: 0 24px 24px;
+      display: grid;
+      grid-template-columns: 5.2fr 3.8fr 3fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    /* Kartu Bento Utama (Taktil Tegas) */
+    .bento-card {
+      background: var(--card);
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: var(--shadow-main);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .card-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--teal);
+      margin-top: 2px;
+    }
+
+    /* Kartu Obat (Nyaman Mata: border 1.5px + warna pastel tenang) */
+    .med-card {
+      border: 1.5px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--card);
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+
+    .med-card:hover {
+      transform: translate(-1px, -1px);
+    }
+
+    .med-card.bg-mint { background: var(--mint-soft); }
+    .med-card.bg-rose { background: var(--rose-soft); border-color: var(--crimson); }
+    .med-card.bg-sky { background: var(--sky-soft); }
+    .med-card.bg-butter { background: var(--butter-soft); }
+    .med-card.bg-peach { background: var(--peach-soft); }
+
+    .med-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .med-code {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      border: 1.5px solid var(--ink);
+      font-size: 13.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .code-mint { background: var(--mint); color: var(--ink); }
+    .code-rose { background: var(--rose); color: var(--crimson); border-color: var(--crimson); }
+    .code-sky { background: var(--sky); color: var(--ink); }
+    .code-butter { background: var(--butter); color: var(--ink); }
+    .code-peach { background: var(--peach); color: var(--ink); }
+
+    .med-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .med-top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .med-name {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    /* Lencana Keselamatan Obat Keras: Merah Tegas (kontras 6.29:1) */
+    .rx-badge {
+      background: var(--crimson);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 2.5px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .ed-badge {
+      background: var(--butter);
+      color: var(--amber);
+      border: 1px solid #D97706;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .med-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .rack-tag {
+      background: var(--card);
+      border: 1px solid var(--line-mid);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .med-barcode {
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--ink-2);
+    }
+
+    .med-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .med-price {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .med-unit {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .po-mini-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1.5px solid var(--ink);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .po-mini-btn:hover {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    /* Kolom 2: Grafik Kapsul FEFO & Stok */
+    .seg-tabs {
+      display: flex;
+      gap: 4px;
+    }
+
+    .seg-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line-mid);
+      background: var(--card);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: var(--sky);
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .chart-stage {
+      border: 1.5px solid var(--line-mid);
+      border-radius: 14px;
+      background: var(--paper);
+      padding: 14px 12px 10px;
+    }
+
+    .capsule-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      align-items: end;
+      height: 132px;
+    }
+
+    .cap-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+      height: 100%;
+    }
+
+    .cap-val {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--sky);
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+    }
+
+    .cap-track {
+      width: 100%;
+      height: 96px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: var(--card);
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .cap-fill {
+      width: 100%;
+      border-top: 1.5px solid var(--ink);
+    }
+
+    .cap-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+
+    .cap-lbl.strong {
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .kpi-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .kpi-box {
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line-mid);
+      text-align: center;
+    }
+
+    .kpi-box.mint { background: var(--mint-soft); border-color: var(--mint-line); }
+    .kpi-box.butter { background: var(--butter-soft); border-color: var(--butter-line); }
+    .kpi-box.rose { background: var(--rose-soft); border-color: var(--rose-line); }
+
+    .kpi-num {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .kpi-num.danger { color: var(--crimson); }
+
+    .kpi-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+      margin-top: 2px;
+    }
+
+    /* Progress Bar Golongan */
+    .prog-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .prog-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .prog-track {
+      width: 100%;
+      height: 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: var(--paper);
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      border-right: 1.5px solid var(--ink);
+    }
+
+    /* Kolom 3: Ringkasan Shift & Persetujuan Pemilik */
+    .target-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: var(--butter);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .big-rp {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .alert-count {
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1.5px solid var(--crimson);
+      background: var(--rose-soft);
+      color: var(--crimson);
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+
+    .act-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .act-item {
+      padding: 10px 11px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line-mid);
+      background: var(--paper);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .act-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .act-av {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .act-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .act-desc {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      margin-top: 1px;
+    }
+
+    .tag-sm {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+      border: 1px solid currentColor;
+    }
+
+    .tag-amber { background: var(--butter-soft); color: var(--amber); }
+    .tag-rose { background: var(--rose-soft); color: var(--crimson); }
+    .tag-sky { background: var(--sky-soft); color: var(--cobalt); }
+  </style>
+</head>
+<body>
+  <!-- Bilah Navigasi Atas (Mode Terang) -->
+  <header class="topbar">
+    <div class="top-left">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">Apotek Sehat</div>
+          <div class="brand-sub">Outlet Utama · Shift Pagi</div>
+        </div>
+      </div>
+
+      <nav class="menu" aria-label="Menu Utama">
+        <a href="#" class="nav-item active">Katalog Obat</a>
+        <a href="#" class="nav-item">Stok &amp; Batch</a>
+        <a href="#" class="nav-item">Pembelian (PO)</a>
+        <a href="#" class="nav-item">Kasir</a>
+        <a href="#" class="nav-item">Kas &amp; Shift</a>
+        <a href="#" class="nav-item">Supplier / PBF</a>
+      </nav>
+    </div>
+
+    <div class="top-right">
+      <div class="status-pill ok">
+        <span class="dot"></span>
+        <span>Scanner BT Siap</span>
+      </div>
+      <div class="status-pill warn">
+        <span>Offline · 2 antrean</span>
+      </div>
+      <div class="user-chip">
+        <div class="avatar">RN</div>
+        <div>
+          <div class="user-name">Rina Putri</div>
+          <div class="user-role">Pegawai · Ganti PIN</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Bar Komando Pencarian & Aksi -->
+  <section class="command-bar">
+    <div>
+      <div class="page-kicker">348 jenis obat · 64 wajib resep · Satuan dasar strip</div>
+      <h1 class="page-title">Katalog Obat &amp; Pantauan Harian</h1>
+    </div>
+
+    <div class="controls">
+      <div class="search-box">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+        </svg>
+        <input id="bentoSearch" class="search-input" type="text" placeholder="Cari nama obat, nomor rak (K-03), atau scan barcode...">
+      </div>
+      <button type="button" class="btn btn-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/>
+          <path d="M8 7v10M12 7v10M16 7v10"/>
+        </svg>
+        <span>Scan Kamera</span>
+      </button>
+      <button type="button" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+        <span>Tambah Obat</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Filter Golongan Obat + Draft Saran Belanja -->
+  <section class="filter-row">
+    <div class="pills" id="bentoFilters">
+      <button type="button" data-cat="Semua" class="pill-btn active">Semua (348)</button>
+      <button type="button" data-cat="Obat Bebas" class="pill-btn"><span class="pill-dot" style="background:#34D399"></span>Obat Bebas · 142</button>
+      <button type="button" data-cat="Bebas Terbatas" class="pill-btn"><span class="pill-dot" style="background:#38BDF8"></span>Bebas Terbatas · 78</button>
+      <button type="button" data-cat="Obat Keras" class="pill-btn"><span class="pill-dot" style="background:#E11D48"></span>Obat Keras · 64</button>
+      <button type="button" data-cat="Suplemen" class="pill-btn"><span class="pill-dot" style="background:#FBBF24"></span>Suplemen · 41</button>
+      <button type="button" data-cat="Alat Kesehatan" class="pill-btn"><span class="pill-dot" style="background:#FB923C"></span>Alkes · 23</button>
+    </div>
+    <div class="po-badge" id="poCounter">Saran Belanja: 3 item</div>
+  </section>
+
+  <!-- Ruang Kerja Bento 3 Kolom -->
+  <main class="bento-grid">
+    <!-- Kolom 1: Daftar Kartu Obat (Nyaman Mata + Info Rak & Kemasan Jelas) -->
+    <section class="col" id="medicineCards" aria-label="Daftar Obat"></section>
+
+    <!-- Kolom 2: Pantauan Stok & Kedaluwarsa (FEFO) + Komposisi Golongan -->
+    <section class="col">
+      <div class="bento-card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Pantauan Stok &amp; ED (FEFO)</h2>
+            <div class="card-sub">Obat kedaluwarsa otomatis diblokir di kasir</div>
+          </div>
+          <div class="seg-tabs">
+            <button type="button" class="seg-btn active">Minggu</button>
+            <button type="button" class="seg-btn">Bulan</button>
+          </div>
+        </div>
+
+        <div class="chart-stage">
+          <div class="capsule-grid">
+            <div class="cap-col">
+              <div class="cap-track"><div class="cap-fill" style="height:54%;background:var(--mint)"></div></div>
+              <span class="cap-lbl">Sen</span>
+            </div>
+            <div class="cap-col">
+              <div class="cap-track"><div class="cap-fill" style="height:68%;background:var(--mint)"></div></div>
+              <span class="cap-lbl">Sel</span>
+            </div>
+            <div class="cap-col">
+              <div class="cap-track"><div class="cap-fill" style="height:60%;background:var(--mint)"></div></div>
+              <span class="cap-lbl">Rab</span>
+            </div>
+            <div class="cap-col">
+              <span class="cap-val">230</span>
+              <div class="cap-track"><div class="cap-fill" style="height:84%;background:var(--sky)"></div></div>
+              <span class="cap-lbl strong">Kam</span>
+            </div>
+            <div class="cap-col">
+              <div class="cap-track"><div class="cap-fill" style="height:70%;background:var(--mint)"></div></div>
+              <span class="cap-lbl">Jum</span>
+            </div>
+            <div class="cap-col">
+              <div class="cap-track stripe-pattern"></div>
+              <span class="cap-lbl">Sab</span>
+            </div>
+            <div class="cap-col">
+              <div class="cap-track stripe-pattern"></div>
+              <span class="cap-lbl">Min</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-3">
+          <div class="kpi-box mint">
+            <div class="kpi-num">329</div>
+            <div class="kpi-lbl">Stok Aman</div>
+          </div>
+          <div class="kpi-box butter">
+            <div class="kpi-num">14</div>
+            <div class="kpi-lbl">Stok Menipis</div>
+          </div>
+          <div class="kpi-box rose">
+            <div class="kpi-num danger">5</div>
+            <div class="kpi-lbl">ED &le; 3 Bln</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Penjualan Hari Ini per Golongan</h2>
+            <div class="card-sub">+12% dibanding shift pagi kemarin</div>
+          </div>
+          <span class="big-rp" style="font-size:20px">241 strip</span>
+        </div>
+
+        <div class="prog-list">
+          <div>
+            <div class="prog-head"><span>Obat Bebas &amp; Terbatas</span><span class="mono">138 strip</span></div>
+            <div class="prog-track stripe-pattern"><div class="prog-fill" style="width:76%;background:var(--mint)"></div></div>
+          </div>
+          <div>
+            <div class="prog-head"><span>Obat Keras (Dengan Resep)</span><span class="mono">54 strip</span></div>
+            <div class="prog-track stripe-pattern"><div class="prog-fill" style="width:42%;background:var(--rose)"></div></div>
+          </div>
+          <div>
+            <div class="prog-head"><span>Vitamin, Suplemen &amp; Alkes</span><span class="mono">49 strip</span></div>
+            <div class="prog-track stripe-pattern"><div class="prog-fill" style="width:38%;background:var(--butter)"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kolom 3: Ringkasan Shift & Antrean Operasional Apotek -->
+    <section class="col">
+      <div class="bento-card">
+        <div class="card-head">
+          <span class="card-title">Omzet Shift Pagi</span>
+          <span class="target-pill">Tunai + QRIS</span>
+        </div>
+        <div>
+          <div class="big-rp">Rp5.749.000</div>
+          <div class="card-sub">Modal laci Rp500.000 · 46 transaksi</div>
+        </div>
+        <svg viewBox="0 0 240 68" style="width:100%;height:68px;overflow:visible" aria-label="Grafik Omzet Shift">
+          <line x1="0" y1="16" x2="240" y2="16" stroke="#E4E4DF" stroke-width="1"/>
+          <line x1="0" y1="38" x2="240" y2="38" stroke="#E4E4DF" stroke-width="1"/>
+          <line x1="0" y1="60" x2="240" y2="60" stroke="#E4E4DF" stroke-width="1"/>
+          <path d="M 8 56 C 45 52, 65 36, 98 40 C 132 44, 150 22, 180 24 C 204 26, 214 12, 232 12" fill="none" stroke="#18181B" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="232" cy="12" r="5" fill="#A7F3D0" stroke="#18181B" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <div class="bento-card">
+        <div class="card-head">
+          <h2 class="card-title">Perlu Tindak Lanjut</h2>
+          <span class="alert-count">3 Pengingat</span>
+        </div>
+
+        <div class="act-list">
+          <div class="act-item">
+            <div class="act-left">
+              <div class="act-av" style="background:var(--rose);color:var(--crimson)">ED</div>
+              <div style="min-width:0">
+                <div class="act-title">Cetirizine Batch #B2409</div>
+                <div class="act-desc">Kedaluwarsa 2 bulan lagi · 12 strip</div>
+              </div>
+            </div>
+            <span class="tag-sm tag-rose">Cek FEFO</span>
+          </div>
+
+          <div class="act-item">
+            <div class="act-left">
+              <div class="act-av" style="background:var(--butter)">PO</div>
+              <div style="min-width:0">
+                <div class="act-title">Saran Belanja Mingguan</div>
+                <div class="act-desc">Menunggu persetujuan Pemilik</div>
+              </div>
+            </div>
+            <span class="tag-sm tag-amber">Persetujuan</span>
+          </div>
+
+          <div class="act-item">
+            <div class="act-left">
+              <div class="act-av" style="background:var(--sky)">KF</div>
+              <div style="min-width:0">
+                <div class="act-title">Faktur PT Kimia Farma</div>
+                <div class="act-desc">Jatuh tempo 3 hari · Rp4.250.000</div>
+              </div>
+            </div>
+            <span class="tag-sm tag-sky">Tempo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const meds = [
+      {
+        code: 'OB', name: 'Paracetamol 500 mg Tablet', cat: 'Obat Bebas',
+        rack: 'Rak A-01', pack: '1 box = 10 strip', stock: 86, min: 20,
+        barcode: '8999999001018', price: 'Rp4.500', unit: 'per strip',
+        bg: 'bg-mint', codeCls: 'code-mint'
+      },
+      {
+        code: 'Rx', name: 'Amoxicillin 500 mg Kapsul', cat: 'Obat Keras',
+        rack: 'Rak K-03', pack: '1 box = 10 strip', stock: 42, min: 15,
+        barcode: '8999999001025', price: 'Rp8.500', unit: 'per strip',
+        bg: 'bg-rose', codeCls: 'code-rose', rx: true
+      },
+      {
+        code: 'BT', name: 'Cetirizine HCl 10 mg', cat: 'Bebas Terbatas',
+        rack: 'Rak B-04', pack: '1 box = 10 strip', stock: 8, min: 10,
+        barcode: '8999999001056', price: 'Rp6.500', unit: 'per strip',
+        bg: 'bg-sky', codeCls: 'code-sky', lowStock: true
+      },
+      {
+        code: 'SP', name: 'Vitamin C 1000 mg', cat: 'Suplemen',
+        rack: 'Rak S-02', pack: '1 box = 3 strip', stock: 24, min: 9,
+        barcode: '8999999001032', price: 'Rp12.000', unit: 'per strip',
+        bg: 'bg-butter', codeCls: 'code-butter'
+      },
+      {
+        code: 'AK', name: 'Kasa Steril 16x16', cat: 'Alat Kesehatan',
+        rack: 'Rak D-01', pack: '1 box = 10 pak', stock: 14, min: 10,
+        barcode: 'Kode internal APT-261216-0006', price: 'Rp9.500', unit: 'per pak',
+        bg: 'bg-peach', codeCls: 'code-peach'
+      }
+    ];
+
+    let activeCat = 'Semua';
+    let query = '';
+    let poCount = 3;
+
+    function renderMeds() {
+      const root = document.getElementById('medicineCards');
+      const filtered = meds.filter(m => {
+        const okCat = activeCat === 'Semua' || m.cat === activeCat;
+        const q = query.toLowerCase();
+        const okQ = !q || m.name.toLowerCase().includes(q) || m.rack.toLowerCase().includes(q) || m.barcode.toLowerCase().includes(q);
+        return okCat && okQ;
+      });
+
+      root.innerHTML = filtered.map(m => `
+        <article class="med-card ${m.bg}">
+          <div class="med-left">
+            <div class="med-code ${m.codeCls}">${m.code}</div>
+            <div class="med-info">
+              <div class="med-top">
+                <span class="med-name">${m.name}</span>
+                ${m.rx ? '<span class="rx-badge">WAJIB RESEP</span>' : ''}
+                ${m.lowStock ? '<span class="ed-badge">STOK MENIPIS</span>' : ''}
+              </div>
+              <div class="med-meta">
+                <span class="rack-tag">${m.rack}</span>
+                <span>${m.pack}</span>
+                <span>&middot;</span>
+                <span>Stok: <strong style="color:var(--ink)">${m.stock}</strong> (Min. ${m.min})</span>
+              </div>
+              <div class="med-barcode mono">${m.barcode}</div>
+            </div>
+          </div>
+          <div class="med-right">
+            <div class="med-price">${m.price}</div>
+            <div class="med-unit">${m.unit}</div>
+            ${m.lowStock ? '<button type="button" class="po-mini-btn">+ Saran PO</button>' : ''}
+          </div>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('.po-mini-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          poCount += 1;
+          document.getElementById('poCounter').textContent = `Saran Belanja: ${poCount} item`;
+          btn.textContent = 'Masuk PO';
+        });
+      });
+    }
+
+    document.getElementById('bentoSearch').addEventListener('input', (e) => {
+      query = e.target.value;
+      renderMeds();
+    });
+
+    document.querySelectorAll('.pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat;
+        document.querySelectorAll('.pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderMeds();
+      });
+    });
+
+    renderMeds();
+  </script>
+</body>
+</html>

@@ -1,0 +1,421 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apotek Sehat — Bento Taktil Kaya Elemen</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FDFDFB',
+            card: '#FFFFFF',
+            ink: '#18181B',
+            'ink-muted': '#52525B',
+            mint: '#A7F3D0',
+            'mint-soft': '#ECFDF5',
+            sky: '#BAE6FD',
+            'sky-soft': '#F0F9FF',
+            butter: '#FDE68A',
+            'butter-soft': '#FFFBEB',
+            peach: '#FED7AA',
+            'peach-soft': '#FFF7ED',
+            rose: '#FECDD3',
+            'rose-soft': '#FFF1F2',
+            teal: '#0F766E',
+            cobalt: '#0369A1',
+            amber: '#92400E',
+            crimson: '#BE123C'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          boxShadow: {
+            tactile: '3px 3px 0px #18181B',
+            'tactile-sm': '2px 2px 0px #18181B'
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .stripe-pattern {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 4px,
+        rgba(24, 24, 27, 0.08) 4px,
+        rgba(24, 24, 27, 0.08) 8px
+      );
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-paper text-ink font-sans antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Tactile Top Navigation Bar -->
+    <header class="px-6 py-4 border-b-2 border-ink bg-card flex items-center justify-between gap-4">
+      <div class="flex items-center gap-5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-mint border-2 border-ink shadow-tactile-sm flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl text-ink">medication</span>
+          </div>
+          <div>
+            <div class="text-sm font-extrabold tracking-tight text-ink leading-none">Apotek Sehat</div>
+            <div class="text-[11px] font-medium text-ink-muted mt-0.5">Outlet Utama · Shift Pagi</div>
+          </div>
+        </div>
+
+        <nav class="flex items-center gap-1.5 pl-4 border-l-2 border-ink/15" aria-label="Menu Utama">
+          <a href="#" class="px-3 py-1.5 rounded-xl bg-sky border-2 border-ink shadow-tactile-sm text-xs font-bold text-ink">Katalog</a>
+          <a href="#" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-ink-muted hover:text-ink hover:bg-paper">Resep</a>
+          <a href="#" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-ink-muted hover:text-ink hover:bg-paper">Stok &amp; ED</a>
+          <a href="#" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-ink-muted hover:text-ink hover:bg-paper">Supplier / PBF</a>
+          <a href="#" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-ink-muted hover:text-ink hover:bg-paper">Kasir</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <div class="px-3 py-1.5 rounded-full bg-mint-soft border-2 border-ink text-xs font-bold text-teal flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-teal"></span>
+          <span>Scanner BT Siap</span>
+        </div>
+        <div class="px-3 py-1.5 rounded-full bg-butter-soft border-2 border-ink text-xs font-bold text-amber">
+          Offline · 2 antrean
+        </div>
+        <div class="flex items-center gap-2 pl-2">
+          <div class="w-8 h-8 rounded-full bg-peach border-2 border-ink text-xs font-extrabold text-ink flex items-center justify-center">RN</div>
+          <span class="text-xs font-bold text-ink">Rina Putri</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Greeting, Search & Quick Controls Bar -->
+    <section class="px-6 pt-5 pb-3 flex items-center justify-between gap-4">
+      <div>
+        <div class="text-xs font-semibold text-ink-muted">Halo, Rina Putri · 348 Sediaan Terdaftar</div>
+        <h1 class="text-2xl font-extrabold tracking-tight text-ink">Pusat Katalog &amp; Pantauan Apotek</h1>
+      </div>
+
+      <div class="flex items-center gap-2.5 flex-1 max-w-2xl justify-end">
+        <div class="relative flex-1 max-w-sm">
+          <span class="material-symbols-outlined text-ink text-lg absolute left-3 top-1/2 -translate-y-1/2">search</span>
+          <input id="bentoSearch" type="text" placeholder="Cari obat, rak, atau scan barcode..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-card border-2 border-ink shadow-tactile-sm text-xs font-medium text-ink placeholder:text-ink-muted focus:ring-0 focus:border-ink">
+        </div>
+        <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-card border-2 border-ink shadow-tactile-sm text-xs font-bold text-ink hover:bg-paper transition-colors shrink-0">
+          <span class="material-symbols-outlined text-base">qr_code_scanner</span>
+          <span>Scan Kamera</span>
+        </button>
+        <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-mint border-2 border-ink shadow-tactile-sm text-xs font-extrabold text-ink hover:bg-mint/80 transition-colors shrink-0">
+          <span class="material-symbols-outlined text-base">add</span>
+          <span>Tambah Obat</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Category Filter Pills -->
+    <section class="px-6 pb-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2 flex-wrap" id="bentoFilters">
+        <button type="button" data-cat="Semua" class="b-filter px-3.5 py-1.5 rounded-full border-2 border-ink bg-ink text-white text-xs font-bold">Semua (348)</button>
+        <button type="button" data-cat="Obat Bebas" class="b-filter px-3.5 py-1.5 rounded-full border-2 border-ink bg-card text-xs font-bold text-ink hover:bg-mint-soft">Obat Bebas · 142</button>
+        <button type="button" data-cat="Bebas Terbatas" class="b-filter px-3.5 py-1.5 rounded-full border-2 border-ink bg-card text-xs font-bold text-ink hover:bg-sky-soft">Bebas Terbatas · 78</button>
+        <button type="button" data-cat="Obat Keras" class="b-filter px-3.5 py-1.5 rounded-full border-2 border-ink bg-card text-xs font-bold text-ink hover:bg-rose-soft">Obat Keras · 64</button>
+        <button type="button" data-cat="Suplemen" class="b-filter px-3.5 py-1.5 rounded-full border-2 border-ink bg-card text-xs font-bold text-ink hover:bg-butter-soft">Suplemen · 41</button>
+        <button type="button" data-cat="Alat Kesehatan" class="b-filter px-3.5 py-1.5 rounded-full border-2 border-ink bg-card text-xs font-bold text-ink hover:bg-peach-soft">Alkes · 23</button>
+      </div>
+      <div class="px-3 py-1.5 rounded-xl bg-butter border-2 border-ink shadow-tactile-sm text-xs font-bold text-ink tabular-nums" id="poCounter">
+        Draft PO: 2 item
+      </div>
+    </section>
+
+    <!-- Main 3-Column Tactile Bento Workspace -->
+    <main class="flex-1 px-6 pb-6 grid grid-cols-12 gap-5 items-start">
+      <!-- Column 1: Tactile Medicine Cards (5 cols) -->
+      <section class="col-span-5 flex flex-col gap-3" id="medicineCards">
+        <!-- Populated by JS -->
+      </section>
+
+      <!-- Column 2: Expiry Capsule Chart + Category Composition Sliders (4 cols) -->
+      <section class="col-span-4 flex flex-col gap-5">
+        <!-- Widget: Segera Kedaluwarsa / Pantauan Stok -->
+        <div class="bg-card border-2 border-ink rounded-2xl shadow-tactile p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-extrabold text-ink">Pantauan Stok &amp; ED</h2>
+            <div class="flex items-center gap-1" id="periodTabs">
+              <button type="button" data-p="week" class="p-tab px-2.5 py-1 rounded-full border-2 border-ink bg-sky text-[11px] font-bold text-ink">Minggu</button>
+              <button type="button" data-p="month" class="p-tab px-2.5 py-1 rounded-full border-2 border-ink bg-card text-[11px] font-bold text-ink">Bulan</button>
+              <button type="button" data-p="year" class="p-tab px-2.5 py-1 rounded-full border-2 border-ink bg-card text-[11px] font-bold text-ink">Tahun</button>
+            </div>
+          </div>
+
+          <!-- 7-Day Vertical Capsule Bar Chart -->
+          <div class="border-2 border-ink rounded-2xl p-4 bg-paper">
+            <div class="grid grid-cols-7 gap-2 items-end h-36" id="capsuleBars">
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                <div class="w-full h-28 rounded-full border-2 border-ink bg-card overflow-hidden flex items-end">
+                  <div class="w-full bg-mint border-t-2 border-ink" style="height: 45%"></div>
+                </div>
+                <span class="text-[10px] font-bold text-ink-muted">Sen</span>
+              </div>
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                <div class="w-full h-28 rounded-full border-2 border-ink bg-card overflow-hidden flex items-end">
+                  <div class="w-full bg-mint border-t-2 border-ink" style="height: 60%"></div>
+                </div>
+                <span class="text-[10px] font-bold text-ink-muted">Sel</span>
+              </div>
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                <div class="w-full h-28 rounded-full border-2 border-ink bg-card overflow-hidden flex items-end">
+                  <div class="w-full bg-mint border-t-2 border-ink" style="height: 52%"></div>
+                </div>
+                <span class="text-[10px] font-bold text-ink-muted">Rab</span>
+              </div>
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end relative">
+                <span class="px-1.5 py-0.5 rounded-full bg-sky border border-ink text-[9px] font-extrabold text-ink -mb-1 z-10 tabular-nums">230</span>
+                <div class="w-full h-28 rounded-full border-2 border-ink bg-card overflow-hidden flex items-end">
+                  <div class="w-full bg-sky border-t-2 border-ink" style="height: 82%"></div>
+                </div>
+                <span class="text-[10px] font-extrabold text-ink">Kam</span>
+              </div>
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                <div class="w-full h-28 rounded-full border-2 border-ink bg-card overflow-hidden flex items-end">
+                  <div class="w-full bg-mint border-t-2 border-ink" style="height: 64%"></div>
+                </div>
+                <span class="text-[10px] font-bold text-ink-muted">Jum</span>
+              </div>
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                <div class="w-full h-28 rounded-full border-2 border-ink bg-paper stripe-pattern overflow-hidden flex items-end"></div>
+                <span class="text-[10px] font-bold text-ink-muted">Sab</span>
+              </div>
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                <div class="w-full h-28 rounded-full border-2 border-ink bg-paper stripe-pattern overflow-hidden flex items-end"></div>
+                <span class="text-[10px] font-bold text-ink-muted">Min</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Summary Boxes -->
+          <div class="grid grid-cols-3 gap-2.5 text-center">
+            <div class="p-2.5 rounded-xl border-2 border-ink bg-mint-soft">
+              <div class="text-base font-extrabold text-ink tabular-nums">230</div>
+              <div class="text-[10px] font-semibold text-ink-muted">Stok Aman</div>
+            </div>
+            <div class="p-2.5 rounded-xl border-2 border-ink bg-butter-soft">
+              <div class="text-base font-extrabold text-ink tabular-nums">12</div>
+              <div class="text-[10px] font-semibold text-ink-muted">Non-Barcode</div>
+            </div>
+            <div class="p-2.5 rounded-xl border-2 border-ink bg-peach-soft">
+              <div class="text-base font-extrabold text-ink tabular-nums">Rp1,8 Jt</div>
+              <div class="text-[10px] font-semibold text-ink-muted">Risiko ED</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Widget: Komposisi Resep & Penjualan (Capsule Progress Tracks) -->
+        <div class="bg-card border-2 border-ink rounded-2xl shadow-tactile p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-extrabold text-ink">Resep &amp; Keluar</h2>
+              <p class="text-[11px] font-medium text-teal">+12% dibanding kemarin</p>
+            </div>
+            <span class="text-xl font-extrabold text-ink tabular-nums">241</span>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span>Antibiotik / Keras</span>
+                <span class="font-mono tabular-nums">121</span>
+              </div>
+              <div class="w-full h-3.5 rounded-full border-2 border-ink bg-paper stripe-pattern overflow-hidden">
+                <div class="h-full bg-mint border-r-2 border-ink" style="width: 78%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span>Vitamin &amp; Suplemen</span>
+                <span class="font-mono tabular-nums">49</span>
+              </div>
+              <div class="w-full h-3.5 rounded-full border-2 border-ink bg-paper stripe-pattern overflow-hidden">
+                <div class="h-full bg-sky border-r-2 border-ink" style="width: 46%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span>Antasida &amp; Bebas</span>
+                <span class="font-mono tabular-nums">57</span>
+              </div>
+              <div class="w-full h-3.5 rounded-full border-2 border-ink bg-paper stripe-pattern overflow-hidden">
+                <div class="h-full bg-butter border-r-2 border-ink" style="width: 58%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Column 3: Omzet Shift Curve + Recent Prescription & PBF Queue (3 cols) -->
+      <section class="col-span-3 flex flex-col gap-5">
+        <!-- Widget: Omzet Shift + SVG Curve -->
+        <div class="bg-card border-2 border-ink rounded-2xl shadow-tactile p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-extrabold text-ink">Omzet Shift</span>
+            <span class="px-2 py-0.5 rounded-full border-2 border-ink bg-butter text-[11px] font-extrabold text-ink tabular-nums">Rp7,65 Jt</span>
+          </div>
+          <div>
+            <div class="text-2xl font-extrabold text-ink tabular-nums">Rp5.749.000</div>
+            <div class="text-[11px] font-semibold text-teal">+8% dari transaksi kemarin</div>
+          </div>
+          <svg viewBox="0 0 240 80" class="w-full h-20 overflow-visible" aria-label="Grafik Omzet">
+            <line x1="0" y1="20" x2="240" y2="20" stroke="#E4E4E7" stroke-width="1"></line>
+            <line x1="0" y1="45" x2="240" y2="45" stroke="#E4E4E7" stroke-width="1"></line>
+            <line x1="0" y1="70" x2="240" y2="70" stroke="#E4E4E7" stroke-width="1"></line>
+            <path d="M 8 68 C 45 64, 60 44, 95 48 C 130 52, 145 28, 175 30 C 200 32, 212 14, 230 14" fill="none" stroke="#18181B" stroke-width="2.5" stroke-linecap="round"></path>
+            <circle cx="230" cy="14" r="5" fill="#A7F3D0" stroke="#18181B" stroke-width="2"></circle>
+          </svg>
+        </div>
+
+        <!-- Widget: Aktivitas Resep & PBF Terkini -->
+        <div class="bg-card border-2 border-ink rounded-2xl shadow-tactile p-5 flex flex-col gap-3.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-extrabold text-ink">Aktivitas Terkini</h2>
+            <span class="px-2 py-0.5 rounded-full border-2 border-ink bg-rose-soft text-[10px] font-bold text-crimson">7 Menunggu</span>
+          </div>
+
+          <div class="flex flex-col gap-2.5">
+            <div class="p-2.5 rounded-xl border-2 border-ink bg-paper flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-full bg-peach border-2 border-ink text-[11px] font-extrabold flex items-center justify-center shrink-0">BS</div>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-ink truncate">Budi Santoso</div>
+                  <div class="text-[10px] text-ink-muted">Resep #104 · Amoxicillin</div>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full border border-ink bg-butter-soft text-[10px] font-bold text-amber shrink-0">Menunggu</span>
+            </div>
+
+            <div class="p-2.5 rounded-xl border-2 border-ink bg-paper flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-full bg-mint border-2 border-ink text-[11px] font-extrabold flex items-center justify-center shrink-0">SA</div>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-ink truncate">Siti Aminah</div>
+                  <div class="text-[10px] text-ink-muted">Resep #103 · Racikan</div>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full border border-ink bg-mint-soft text-[10px] font-bold text-teal shrink-0">Diracik</span>
+            </div>
+
+            <div class="p-2.5 rounded-xl border-2 border-ink bg-paper flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-full bg-sky border-2 border-ink text-[11px] font-extrabold flex items-center justify-center shrink-0">KF</div>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-ink truncate">PT Kimia Farma</div>
+                  <div class="text-[10px] text-ink-muted">Kiriman PBF · 10 Box</div>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full border border-ink bg-sky-soft text-[10px] font-bold text-cobalt shrink-0">Diterima</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const meds = [
+      { id: 'para', code: 'OB', name: 'Paracetamol 500 mg Tablet', cat: 'Obat Bebas', rack: 'Rak A-01', stock: 86, min: 20, price: 'Rp4.500', margin: '15%', bg: 'bg-mint-soft', badge: 'bg-mint' },
+      { id: 'amox', code: 'Rx', name: 'Amoxicillin 500 mg Kapsul', cat: 'Obat Keras', rack: 'Rak K-03', stock: 42, min: 15, price: 'Rp8.500', margin: '20%', bg: 'bg-rose-soft', badge: 'bg-rose', rx: true },
+      { id: 'vitc', code: 'SP', name: 'Vitamin C 1000 mg', cat: 'Suplemen', rack: 'Rak S-02', stock: 24, min: 9, price: 'Rp12.000', margin: '25%', bg: 'bg-butter-soft', badge: 'bg-butter' },
+      { id: 'cetir', code: 'BT', name: 'Cetirizine HCl 10 mg', cat: 'Bebas Terbatas', rack: 'Rak B-04', stock: 12, min: 10, price: 'Rp6.500', margin: '15%', bg: 'bg-sky-soft', badge: 'bg-sky' },
+      { id: 'kasa', code: 'AK', name: 'Kasa Steril 16x16', cat: 'Alat Kesehatan', rack: 'Rak D-01', stock: 14, min: 12, price: 'Rp9.500', margin: '25%', bg: 'bg-peach-soft', badge: 'bg-peach', internal: true }
+    ];
+
+    let activeCat = 'Semua';
+    let search = '';
+    let poCount = 2;
+
+    function renderMeds() {
+      const el = document.getElementById('medicineCards');
+      const list = meds.filter(m => {
+        const mc = activeCat === 'Semua' || m.cat === activeCat;
+        const q = search.toLowerCase();
+        const mq = !q || m.name.toLowerCase().includes(q) || m.rack.toLowerCase().includes(q);
+        return mc && mq;
+      });
+
+      el.innerHTML = list.map(m => `
+        <div class="p-4 rounded-2xl border-2 border-ink shadow-tactile ${m.bg} flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-12 h-12 rounded-xl ${m.badge} border-2 border-ink font-extrabold text-sm text-ink flex items-center justify-center shrink-0">${m.code}</div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-sm font-extrabold text-ink truncate">${m.name}</span>
+                ${m.rx ? '<span class="px-1.5 py-0.5 rounded bg-ink text-white text-[9px] font-bold">WAJIB RESEP</span>' : ''}
+              </div>
+              <div class="text-xs font-semibold text-ink-muted mt-0.5">
+                ${m.rack} · Stok: <span class="text-ink font-bold tabular-nums">${m.stock}</span> (Min. ${m.min})
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-end gap-1.5 shrink-0">
+            <div class="text-base font-extrabold text-ink tabular-nums">${m.price}</div>
+            <button type="button" class="add-po-btn px-3 py-1 rounded-full bg-card border-2 border-ink shadow-tactile-sm text-[11px] font-extrabold text-ink hover:bg-ink hover:text-white transition-colors">
+              + Draft PO
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.add-po-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          poCount += 1;
+          document.getElementById('poCounter').textContent = `Draft PO: ${poCount} item`;
+        });
+      });
+    }
+
+    document.getElementById('bentoSearch').addEventListener('input', (e) => {
+      search = e.target.value;
+      renderMeds();
+    });
+
+    document.querySelectorAll('.b-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat;
+        document.querySelectorAll('.b-filter').forEach(b => {
+          b.className = b === btn
+            ? 'b-filter px-3.5 py-1.5 rounded-full border-2 border-ink bg-ink text-white text-xs font-bold'
+            : 'b-filter px-3.5 py-1.5 rounded-full border-2 border-ink bg-card text-xs font-bold text-ink hover:bg-mint-soft';
+        });
+        renderMeds();
+      });
+    });
+
+    document.querySelectorAll('.p-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.p-tab').forEach(b => {
+          b.className = b === btn
+            ? 'p-tab px-2.5 py-1 rounded-full border-2 border-ink bg-sky text-[11px] font-bold text-ink'
+            : 'p-tab px-2.5 py-1 rounded-full border-2 border-ink bg-card text-[11px] font-bold text-ink';
+        });
+      });
+    });
+
+    renderMeds();
+  </script>
+
+
+</body></html>

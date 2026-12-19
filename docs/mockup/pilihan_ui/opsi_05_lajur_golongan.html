@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Opsi 05 Lajur Golongan</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #F0F5FA;
+      --surface: #FFFFFF;
+      --border: #D5E2EE;
+      --t1: #0F1E36;
+      --t2: #475C78;
+      --t3: #647892;
+      --cobalt: #1D4ED8;
+      --cobalt-soft: #DBEAFE;
+      /* 3 Shelf Zones */
+      --z1: #047857;
+      --z1-bg: #F3FBF7;
+      --z1-border: #C3E7D8;
+      --z1-soft: #DCFCE7;
+      --z2: #DC2626;
+      --z2-bg: #FFF5F5;
+      --z2-border: #FCA5A5;
+      --z2-soft: #FEE2E2;
+      --z3: #0369A1;
+      --z3-bg: #F2F9FD;
+      --z3-border: #BAE0F5;
+      --z3-soft: #E0F2FE;
+      --warn: #92400E;
+      --warn-soft: #FEF3C7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    body {
+      background: #E5E9E8;
+      padding: 26px 28px;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      color: var(--t1);
+    }
+
+    /* Outer showcase header */
+    .label {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 16px;
+      font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+    }
+    .lnum {
+      font-size: 13px;
+      font-weight: 800;
+      color: #0F766E;
+      letter-spacing: 0.04em;
+    }
+    .lname {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.02em;
+      margin-top: 2px;
+    }
+    .ltag {
+      font-size: 13.5px;
+      color: #475569;
+      margin-top: 3px;
+    }
+    .ltags span {
+      display: inline-block;
+      background: #FFFFFF;
+      border: 1px solid #D5DDDB;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin-left: 6px;
+    }
+
+    /* Tablet frame */
+    .frame {
+      width: 1180px;
+      height: 740px;
+      border: 12px solid #131E22;
+      border-radius: 30px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: var(--canvas);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+    }
+
+    .ic {
+      flex-shrink: 0;
+    }
+
+    .mono {
+      font-family: ui-monospace, 'Cascadia Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.02em;
+    }
+
+    /* Top Navigation Bar */
+    .topnav {
+      height: 58px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--cobalt);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 19px;
+    }
+    .bn {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--t1);
+      line-height: 1.1;
+    }
+    .bs {
+      font-size: 11px;
+      color: var(--t3);
+    }
+
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--canvas);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .tab {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--t2);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab.act {
+      background: var(--cobalt);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+    .tcnt {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+    }
+    .tab:not(.act) .tcnt {
+      background: #E2ECF5;
+      color: var(--t2);
+    }
+    .tsoon {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1px solid #CBD5E1;
+      color: var(--t3);
+    }
+
+    .tright {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .sp-ok { background: #ECFDF5; color: #047857; }
+    .sp-warn { background: var(--warn-soft); color: var(--warn); }
+    .uav {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+
+    /* Main Content Area */
+    .content {
+      flex: 1;
+      min-height: 0;
+      padding: 14px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Operational Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .tblock {
+      margin-right: 6px;
+    }
+    .tt {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--t1);
+      line-height: 1.1;
+    }
+    .ts {
+      font-size: 11.5px;
+      color: var(--t2);
+      margin-top: 2px;
+    }
+    .search {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--t3);
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 15px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .btn-sec {
+      background: var(--surface);
+      color: var(--t1);
+      border: 1px solid var(--border);
+    }
+    .btn-pri {
+      background: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    /* 3-Column Shelf / Kanban Board */
+    .board {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .lane {
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 0;
+    }
+    .lane-1 {
+      background: var(--z1-bg);
+      border: 1px solid var(--z1-border);
+    }
+    .lane-2 {
+      background: var(--z2-bg);
+      border: 1.5px solid var(--z2-border);
+      box-shadow: 0 4px 16px rgba(220, 38, 38, 0.08);
+    }
+    .lane-3 {
+      background: var(--z3-bg);
+      border: 1px solid var(--z3-border);
+    }
+
+    .lane-head {
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .lane-1 .lane-head {
+      background: var(--z1);
+      color: #FFFFFF;
+    }
+    .lane-2 .lane-head {
+      background: var(--z2);
+      color: #FFFFFF;
+    }
+    .lane-3 .lane-head {
+      background: var(--z3);
+      color: #FFFFFF;
+    }
+
+    .lh-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .lh-ico {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .lh-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .lh-sub {
+      font-size: 11px;
+      opacity: 0.88;
+      margin-top: 1px;
+    }
+    .lh-count {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      white-space: nowrap;
+    }
+
+    /* Warning strip for Obat Keras lane */
+    .rx-banner {
+      background: #FEE2E2;
+      color: #991B1B;
+      padding: 6px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid #FECACA;
+      flex-shrink: 0;
+    }
+
+    /* Shelf Cards Stack */
+    .lane-body {
+      flex: 1;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    .scard {
+      background: var(--surface);
+      border: 1px solid #DCE6F0;
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      box-shadow: 0 2px 6px rgba(15, 30, 54, 0.04);
+    }
+    .lane-2 .scard {
+      border-color: #FECACA;
+      border-left: 4px solid var(--z2);
+    }
+
+    .sc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .rak-tag {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: var(--canvas);
+      color: var(--t1);
+      border: 1px solid var(--border);
+    }
+    .gbadge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 7px;
+    }
+    .gb-ob { background: var(--z1-soft); color: var(--z1); }
+    .gb-bt { background: var(--z3-soft); color: var(--z3); }
+    .gb-rx { background: var(--z2); color: #FFFFFF; letter-spacing: 0.03em; }
+    .gb-sp { background: var(--z3-soft); color: var(--z3); }
+    .gb-ak { background: var(--warn-soft); color: var(--warn); }
+
+    .sc-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--t1);
+      margin-top: 9px;
+      line-height: 1.25;
+    }
+    .sc-code {
+      font-size: 11px;
+      color: var(--t3);
+      margin-top: 3px;
+    }
+    .int-pill {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .sc-foot {
+      margin-top: auto;
+      padding-top: 9px;
+      border-top: 1px solid #EEF3F8;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .sc-pack {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--t2);
+    }
+    .sc-min {
+      font-size: 10.5px;
+      color: var(--t3);
+      margin-top: 2px;
+    }
+    .sc-price {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--t1);
+      line-height: 1;
+    }
+    .lane-1 .sc-price { color: var(--z1); }
+    .lane-2 .sc-price { color: #B91C1C; }
+    .lane-3 .sc-price { color: var(--z3); }
+    .sc-unit {
+      font-size: 10px;
+      color: var(--t3);
+      text-align: right;
+      margin-top: 2px;
+    }
+
+    /* Operational helper card in Lane 3 */
+    .util-card {
+      background: #FFFFFF;
+      border: 1.5px dashed #93C5FD;
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+    .uc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .uc-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--t1);
+    }
+    .uc-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--warn);
+    }
+    .uc-desc {
+      font-size: 11.5px;
+      color: var(--t2);
+      line-height: 1.4;
+      margin-top: 4px;
+    }
+    .uc-btn {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--z3-soft);
+      color: var(--z3);
+      font-size: 12px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="label">
+    <div>
+      <div class="lnum">PILIHAN 05</div>
+      <div class="lname">Lajur Golongan</div>
+      <div class="ltag">Tampilan 3 lajur seperti rak fisik apotek: Obat Bebas, Obat Keras (Resep), dan Suplemen/Alkes</div>
+    </div>
+    <div class="ltags">
+      <span>Terang biru-es</span>
+      <span>Lajur rak</span>
+      <span>Anti salah ambil</span>
+    </div>
+  </div>
+
+  <div class="frame">
+    <!-- Top Pill Navigation -->
+    <header class="topnav">
+      <div class="brand">
+        <div class="logo">+</div>
+        <div>
+          <div class="bn">Apotek Sehat</div>
+          <div class="bs">Outlet Utama</div>
+        </div>
+      </div>
+
+      <nav class="tabs">
+        <div class="tab act">Katalog Obat <span class="tcnt">348</span></div>
+        <div class="tab">Supplier / PBF <span class="tcnt">3</span></div>
+        <div class="tab">Pengguna &amp; PIN</div>
+        <div class="tab">Stok <span class="tsoon">Mg 2</span></div>
+        <div class="tab">Kasir <span class="tsoon">Mg 4</span></div>
+      </nav>
+
+      <div class="tright">
+        <span class="status-pill sp-ok">Scanner siap</span>
+        <span class="status-pill sp-warn">Offline &middot; 2 tersimpan</span>
+        <div class="uav" title="Rina Putri">RN</div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="content">
+      <div class="toolbar">
+        <div class="tblock">
+          <div class="tt">Rak Katalog Obat</div>
+          <div class="ts">Satuan stok: strip &middot; Dikelompokkan agar aman saat ambil obat</div>
+        </div>
+        <div class="search">
+          <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <span>Cari nama obat, rak, atau scan barcode...</span>
+        </div>
+        <div class="btn btn-sec">
+          <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><path d="M8 9v6M11 9v6M14 9v6"/></svg>
+          Scan Kamera
+        </div>
+        <div class="btn btn-pri">
+          <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          Tambah Obat
+        </div>
+      </div>
+
+      <!-- 3-Column Shelf Board -->
+      <div class="board">
+        <!-- Lajur 1: Obat Bebas & Terbatas -->
+        <section class="lane lane-1">
+          <div class="lane-head">
+            <div class="lh-left">
+              <div class="lh-ico">
+                <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <div>
+                <div class="lh-title">Obat Bebas &amp; Terbatas</div>
+                <div class="lh-sub">Etalase depan &middot; Tanpa resep</div>
+              </div>
+            </div>
+            <span class="lh-count">182 item</span>
+          </div>
+
+          <div class="lane-body">
+            <div class="scard">
+              <div class="sc-top">
+                <span class="rak-tag">Rak A-01</span>
+                <span class="gbadge gb-ob">Obat Bebas</span>
+              </div>
+              <div class="sc-name">Paracetamol 500 mg Tablet</div>
+              <div class="sc-code"><span class="mono">8999999001018</span></div>
+              <div class="sc-foot">
+                <div>
+                  <div class="sc-pack">1 box = 10 strip</div>
+                  <div class="sc-min">Stok min. 20 strip</div>
+                </div>
+                <div>
+                  <div class="sc-price">Rp4.500</div>
+                  <div class="sc-unit">per strip</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="scard">
+              <div class="sc-top">
+                <span class="rak-tag">Rak B-04</span>
+                <span class="gbadge gb-bt">Bebas Terbatas</span>
+              </div>
+              <div class="sc-name">Cetirizine HCl 10 mg</div>
+              <div class="sc-code"><span class="mono">8999999001056</span></div>
+              <div class="sc-foot">
+                <div>
+                  <div class="sc-pack">1 box = 10 strip</div>
+                  <div class="sc-min">Stok min. 15 strip</div>
+                </div>
+                <div>
+                  <div class="sc-price">Rp6.500</div>
+                  <div class="sc-unit">per strip</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="scard">
+              <div class="sc-top">
+                <span class="rak-tag">Rak A-03</span>
+                <span class="gbadge gb-ob">Obat Bebas</span>
+              </div>
+              <div class="sc-name">Antasida Doen Tablet</div>
+              <div class="sc-code"><span class="mono">8999999001049</span></div>
+              <div class="sc-foot">
+                <div>
+                  <div class="sc-pack">1 box = 10 strip</div>
+                  <div class="sc-min">Stok min. 20 strip</div>
+                </div>
+                <div>
+                  <div class="sc-price">Rp3.000</div>
+                  <div class="sc-unit">per strip</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Lajur 2: Obat Keras / Wajib Resep -->
+        <section class="lane lane-2">
+          <div class="lane-head">
+            <div class="lh-left">
+              <div class="lh-ico">
+                <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+              </div>
+              <div>
+                <div class="lh-title">Obat Keras &middot; Wajib Resep</div>
+                <div class="lh-sub">Rak belakang &middot; Cek resep dokter</div>
+              </div>
+            </div>
+            <span class="lh-count">64 item</span>
+          </div>
+
+          <div class="rx-banner">
+            <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+            Wajib verifikasi resep sebelum diserahkan ke pasien
+          </div>
+
+          <div class="lane-body">
+            <div class="scard">
+              <div class="sc-top">
+                <span class="rak-tag">Rak K-03</span>
+                <span class="gbadge gb-rx">WAJIB RESEP</span>
+              </div>
+              <div class="sc-name">Amoxicillin 500 mg Kapsul</div>
+              <div class="sc-code"><span class="mono">8999999001025</span></div>
+              <div class="sc-foot">
+                <div>
+                  <div class="sc-pack">1 box = 10 strip</div>
+                  <div class="sc-min">Stok min. 15 strip</div>
+                </div>
+                <div>
+                  <div class="sc-price">Rp8.500</div>
+                  <div class="sc-unit">per strip</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="scard">
+              <div class="sc-top">
+                <span class="rak-tag">Rak K-05</span>
+                <span class="gbadge gb-rx">WAJIB RESEP</span>
+              </div>
+              <div class="sc-name">Cefadroxil 500 mg Kapsul</div>
+              <div class="sc-code"><span class="mono">8999999001063</span></div>
+              <div class="sc-foot">
+                <div>
+                  <div class="sc-pack">1 box = 10 strip</div>
+                  <div class="sc-min">Stok min. 10 strip</div>
+                </div>
+                <div>
+                  <div class="sc-price">Rp11.500</div>
+                  <div class="sc-unit">per strip</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="scard">
+              <div class="sc-top">
+                <span class="rak-tag">Rak K-08</span>
+                <span class="gbadge gb-rx">WAJIB RESEP</span>
+              </div>
+              <div class="sc-name">Amlodipine 5 mg Tablet</div>
+              <div class="sc-code"><span class="mono">8999999001070</span></div>
+              <div class="sc-foot">
+                <div>
+                  <div class="sc-pack">1 box = 3 strip</div>
+                  <div class="sc-min">Stok min. 15 strip</div>
+                </div>
+                <div>
+                  <div class="sc-price">Rp7.000</div>
+                  <div class="sc-unit">per strip</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Lajur 3: Suplemen & Alkes -->
+        <section class="lane lane-3">
+          <div class="lane-head">
+            <div class="lh-left">
+              <div class="lh-ico">
+                <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 20.5 3.5 13.5a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+              </div>
+              <div>
+                <div class="lh-title">Suplemen &amp; Alkes</div>
+                <div class="lh-sub">Vitamin &amp; perlengkapan medis</div>
+              </div>
+            </div>
+            <span class="lh-count">102 item</span>
+          </div>
+
+          <div class="lane-body">
+            <div class="scard">
+              <div class="sc-top">
+                <span class="rak-tag">Rak S-02</span>
+                <span class="gbadge gb-sp">Suplemen</span>
+              </div>
+              <div class="sc-name">Vitamin C 1000 mg</div>
+              <div class="sc-code"><span class="mono">8999999001032</span></div>
+              <div class="sc-foot">
+                <div>
+                  <div class="sc-pack">1 box = 3 strip</div>
+                  <div class="sc-min">Stok min. 10 strip</div>
+                </div>
+                <div>
+                  <div class="sc-price">Rp12.000</div>
+                  <div class="sc-unit">per strip</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="scard">
+              <div class="sc-top">
+                <span class="rak-tag">Rak D-01</span>
+                <span class="gbadge gb-ak">Alat Kesehatan</span>
+              </div>
+              <div class="sc-name">Kasa Steril 16x16</div>
+              <div><span class="int-pill">Kode internal APT-261216-0006</span></div>
+              <div class="sc-foot">
+                <div>
+                  <div class="sc-pack">1 box = 10 pak</div>
+                  <div class="sc-min">Stok min. 10 pak</div>
+                </div>
+                <div>
+                  <div class="sc-price">Rp9.500</div>
+                  <div class="sc-unit">per pak</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="util-card">
+              <div>
+                <div class="uc-head">
+                  <div class="uc-title">Barang tanpa barcode pabrik</div>
+                  <div class="uc-num">12 item</div>
+                </div>
+                <div class="uc-desc">
+                  Alkes dan barang eceran otomatis memakai kode internal agar tetap bisa dipindai saat transaksi kasir.
+                </div>
+              </div>
+              <div class="uc-btn">
+                <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                Cetak stiker kode internal
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
