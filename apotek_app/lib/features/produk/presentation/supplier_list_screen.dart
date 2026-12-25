@@ -1131,28 +1131,29 @@ class _SupplierBentoCard extends StatelessWidget {
     final hasCatatan =
         supplier.catatan != null && supplier.catatan!.trim().isNotEmpty;
 
-    return Material(
-      color: isSelected ? AppTokens.skySoft : AppTokens.surface,
-      borderRadius: BorderRadius.circular(18),
-      child: InkWell(
-        onTap: onTap,
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 120),
+      decoration: BoxDecoration(
+        color: isSelected ? AppTokens.skySoft : AppTokens.surface,
         borderRadius: BorderRadius.circular(18),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 120),
-          padding: const EdgeInsets.all(AppTokens.spaceMd),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(
-              color: AppTokens.ink,
-              width: isSelected ? 2.4 : AppTokens.tactileBorderWidth,
-            ),
-            boxShadow: isSelected
-                ? AppTokens.tactileShadow
-                : AppTokens.tactileShadowSm,
-          ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
+        border: Border.all(
+          color: AppTokens.ink,
+          width: isSelected ? 2.4 : AppTokens.tactileBorderWidth,
+        ),
+        boxShadow: isSelected
+            ? AppTokens.tactileShadow
+            : AppTokens.tactileShadowSm,
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(18),
+          child: Padding(
+            padding: const EdgeInsets.all(AppTokens.spaceMd),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
               // Kotak Inisial 2 Huruf (peach / sky / mint)
               Container(
                 width: 48,
@@ -1324,6 +1325,7 @@ class _SupplierBentoCard extends StatelessWidget {
                 ],
               ),
             ],
+          ),
           ),
         ),
       ),
@@ -1621,12 +1623,16 @@ class _SopPbfGuidanceBox extends StatelessWidget {
             children: <Widget>[
               Icon(Icons.fact_check_outlined, size: 17, color: AppTokens.ink),
               SizedBox(width: 6),
-              Text(
-                'Pengingat SOP Pemesanan & Penerimaan PBF',
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w800,
-                  color: AppTokens.ink,
+              Expanded(
+                child: Text(
+                  'Pengingat SOP Pemesanan & Penerimaan PBF',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w800,
+                    color: AppTokens.ink,
+                  ),
                 ),
               ),
             ],
@@ -1668,49 +1674,51 @@ class _SupplierSummaryBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final formattedCount = RupiahUtils.format(count, pakaiSimbol: false);
-    return Material(
-      color: isSelected ? activeColor : backgroundColor,
-      borderRadius: BorderRadius.circular(14),
-      child: InkWell(
-        onTap: onTap,
+    return Container(
+      decoration: BoxDecoration(
+        color: isSelected ? activeColor : backgroundColor,
         borderRadius: BorderRadius.circular(14),
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 66),
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(
-              color: AppTokens.ink,
-              width: isSelected ? 2.2 : AppTokens.tactileBorderWidth,
-            ),
-            boxShadow: isSelected ? AppTokens.tactileShadowSm : null,
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              Text(
-                formattedCount,
-                style: AppTokens.tabularStyle(
-                  const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w800,
-                    color: AppTokens.ink,
-                    height: 1.1,
+        border: Border.all(
+          color: AppTokens.ink,
+          width: isSelected ? 2.2 : AppTokens.tactileBorderWidth,
+        ),
+        boxShadow: isSelected ? AppTokens.tactileShadowSm : null,
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(14),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 66),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: <Widget>[
+                Text(
+                  formattedCount,
+                  style: AppTokens.tabularStyle(
+                    const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w800,
+                      color: AppTokens.ink,
+                      height: 1.1,
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: isSelected ? FontWeight.w800 : FontWeight.w700,
-                  color: AppTokens.ink,
+                const SizedBox(height: 4),
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: isSelected ? FontWeight.w800 : FontWeight.w700,
+                    color: AppTokens.ink,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -1794,30 +1802,32 @@ class _SupplierFilterPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fg = isSelected ? activeTextColor : AppTokens.ink;
-    return Material(
-      color: isSelected ? activeFill : AppTokens.surface,
-      borderRadius: AppTokens.pillBorderRadius,
-      child: InkWell(
-        onTap: onTap,
+    return Container(
+      decoration: BoxDecoration(
+        color: isSelected ? activeFill : AppTokens.surface,
         borderRadius: AppTokens.pillBorderRadius,
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 38),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-          decoration: BoxDecoration(
-            borderRadius: AppTokens.pillBorderRadius,
-            border: Border.all(
-              color: AppTokens.ink,
-              width: AppTokens.tactileBorderWidth,
-            ),
-            boxShadow: isSelected ? AppTokens.tactileShadowSm : null,
-          ),
-          child: Text(
-            label,
-            style: AppTokens.tabularStyle(
-              TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w800,
-                color: fg,
+        border: Border.all(
+          color: AppTokens.ink,
+          width: AppTokens.tactileBorderWidth,
+        ),
+        boxShadow: isSelected ? AppTokens.tactileShadowSm : null,
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: AppTokens.pillBorderRadius,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 38),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+            child: Text(
+              label,
+              style: AppTokens.tabularStyle(
+                TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w800,
+                  color: fg,
+                ),
               ),
             ),
           ),
@@ -1842,30 +1852,32 @@ class _CardPillActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: fillColor,
-      borderRadius: AppTokens.pillBorderRadius,
-      child: InkWell(
-        onTap: onTap,
+    return Container(
+      decoration: BoxDecoration(
+        color: fillColor,
         borderRadius: AppTokens.pillBorderRadius,
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 34, minWidth: 66),
-          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 6),
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            borderRadius: AppTokens.pillBorderRadius,
-            border: Border.all(
-              color: AppTokens.ink,
-              width: AppTokens.tactileBorderWidth,
-            ),
-            boxShadow: AppTokens.tactileShadowSm,
-          ),
-          child: Text(
-            label,
-            style: TextStyle(
-              fontSize: 11.5,
-              fontWeight: FontWeight.w800,
-              color: textColor,
+        border: Border.all(
+          color: AppTokens.ink,
+          width: AppTokens.tactileBorderWidth,
+        ),
+        boxShadow: AppTokens.tactileShadowSm,
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: AppTokens.pillBorderRadius,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 34, minWidth: 66),
+            padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 6),
+            alignment: Alignment.center,
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: 11.5,
+                fontWeight: FontWeight.w800,
+                color: textColor,
+              ),
             ),
           ),
         ),
@@ -1885,32 +1897,34 @@ class _SupplierPrimaryMintButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: AppTokens.mint,
-      borderRadius: BorderRadius.circular(13),
-      child: InkWell(
-        onTap: onTap,
+    return Container(
+      decoration: BoxDecoration(
+        color: AppTokens.mint,
         borderRadius: BorderRadius.circular(13),
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 48),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(13),
-            border: Border.all(
-              color: AppTokens.ink,
-              width: AppTokens.tactileBorderWidth,
-            ),
-            boxShadow: AppTokens.tactileShadowSm,
-          ),
-          child: Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              fontSize: 13.5,
-              fontWeight: FontWeight.w800,
-              color: AppTokens.ink,
+        border: Border.all(
+          color: AppTokens.ink,
+          width: AppTokens.tactileBorderWidth,
+        ),
+        boxShadow: AppTokens.tactileShadowSm,
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(13),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 48),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
+            alignment: Alignment.center,
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                fontSize: 13.5,
+                fontWeight: FontWeight.w800,
+                color: AppTokens.ink,
+              ),
             ),
           ),
         ),
@@ -1936,42 +1950,44 @@ class _SupplierSecondaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: backgroundColor,
-      borderRadius: BorderRadius.circular(13),
-      child: InkWell(
-        onTap: onTap,
+    return Container(
+      decoration: BoxDecoration(
+        color: backgroundColor,
         borderRadius: BorderRadius.circular(13),
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 46),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(13),
-            border: Border.all(
-              color: AppTokens.ink,
-              width: AppTokens.tactileBorderWidth,
-            ),
-            boxShadow: AppTokens.tactileShadowSm,
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              Icon(icon, size: 17, color: textColor),
-              const SizedBox(width: 6),
-              Flexible(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w800,
-                    color: textColor,
+        border: Border.all(
+          color: AppTokens.ink,
+          width: AppTokens.tactileBorderWidth,
+        ),
+        boxShadow: AppTokens.tactileShadowSm,
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(13),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 46),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Icon(icon, size: 17, color: textColor),
+                const SizedBox(width: 6),
+                Flexible(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w800,
+                      color: textColor,
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

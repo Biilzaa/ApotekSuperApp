@@ -299,4 +299,337 @@ class SeedData {
       });
     });
   }
+
+  /// Mengisi data operasional contoh nyata (batch stok dengan variasi ED aman,
+  /// mendekati 6/3 bulan, sudah kedaluwarsa, faktur tempo jatuh tempo <= 7 hari,
+  /// shift kasir aktif, dan contoh penjualan hari ini) saat aplikasi dijalankan
+  /// di perangkat. Idempoten dan tidak mengubah kontrak `ensureInitialData`.
+  static Future<void> ensureOperationalDemoData(
+    AppDatabase db, {
+    DateTime? nowOverride,
+  }) async {
+    await ensureInitialData(db);
+    await db.transaction(() async {
+      final existingBatch =
+          await (db.select(db.batchs)..limit(1)).getSingleOrNull();
+      if (existingBatch != null) {
+        return;
+      }
+
+      final now = (nowOverride ?? DateTime.now()).toUtc();
+      const bPcmNear = '00000000-0000-4000-8000-000000000101';
+      const bPcmFar = '00000000-0000-4000-8000-000000000102';
+      const bAmox = '00000000-0000-4000-8000-000000000103';
+      const bVitC = '00000000-0000-4000-8000-000000000104';
+      const bAntasida = '00000000-0000-4000-8000-000000000105';
+      const bCtzExp = '00000000-0000-4000-8000-000000000106';
+      const bKasa = '00000000-0000-4000-8000-000000000107';
+      const penerimaanDemoId = '00000000-0000-4000-8000-000000000201';
+      const hutangDemoId = '00000000-0000-4000-8000-000000000202';
+      const shiftDemoId = '00000000-0000-4000-8000-000000000301';
+      const jualDemoId = '00000000-0000-4000-8000-000000000302';
+
+      await db.into(db.penerimaans).insert(
+            PenerimaansCompanion.insert(
+              id: penerimaanDemoId,
+              outletId: defaultOutletId,
+              supplierId: supplierBspId,
+              noFaktur: 'FK-BSP-2026-1201',
+              tglFaktur: now.subtract(const Duration(days: 25)),
+              jenisBayar: JenisBayarPenerimaan.tempo.kode,
+              jatuhTempo: Value(now.add(const Duration(days: 5))),
+              totalRupiah: const Value(312000),
+              createdBy: const Value(pegawaiRinaId),
+              createdAt: now,
+              updatedAt: now,
+            ),
+          );
+
+      await db.into(db.hutangs).insert(
+            HutangsCompanion.insert(
+              id: hutangDemoId,
+              outletId: defaultOutletId,
+              penerimaanId: penerimaanDemoId,
+              supplierId: supplierBspId,
+              total: 312000,
+              jatuhTempo: now.add(const Duration(days: 5)),
+              status: Value(StatusHutang.belumLunas.kode),
+              createdBy: const Value(pegawaiRinaId),
+              createdAt: now,
+              updatedAt: now,
+            ),
+          );
+
+      await db.batch((Batch b) {
+        b.insertAll(db.batchs, <BatchsCompanion>[
+          BatchsCompanion.insert(
+            id: bPcmNear,
+            outletId: defaultOutletId,
+            produkId: produkParacetamolId,
+            noBatch: 'PCM-27A',
+            tglEd: now.add(const Duration(days: 125)), // <= 6 bulan (Kuning)
+            hargaBeliPerSatuan: 4200,
+            penerimaanId: const Value(penerimaanDemoId),
+            createdBy: const Value(pemilikBudiId),
+            createdAt: now,
+            updatedAt: now,
+          ),
+          BatchsCompanion.insert(
+            id: bPcmFar,
+            outletId: defaultOutletId,
+            produkId: produkParacetamolId,
+            noBatch: 'PCM-28B',
+            tglEd: now.add(const Duration(days: 540)),
+            hargaBeliPerSatuan: 4300,
+            penerimaanId: const Value(penerimaanDemoId),
+            createdBy: const Value(pemilikBudiId),
+            createdAt: now,
+            updatedAt: now,
+          ),
+          BatchsCompanion.insert(
+            id: bAmox,
+            outletId: defaultOutletId,
+            produkId: produkAmoxicillinId,
+            noBatch: 'AMX-28A',
+            tglEd: now.add(const Duration(days: 480)),
+            hargaBeliPerSatuan: 6200,
+            penerimaanId: const Value(penerimaanDemoId),
+            createdBy: const Value(pemilikBudiId),
+            createdAt: now,
+            updatedAt: now,
+          ),
+          BatchsCompanion.insert(
+            id: bVitC,
+            outletId: defaultOutletId,
+            produkId: produkVitaminCId,
+            noBatch: 'VITC-27K',
+            tglEd: now.add(const Duration(days: 55)), // <= 3 bulan (Merah)
+            hargaBeliPerSatuan: 12000,
+            createdBy: const Value(pemilikBudiId),
+            createdAt: now,
+            updatedAt: now,
+          ),
+          BatchsCompanion.insert(
+            id: bAntasida,
+            outletId: defaultOutletId,
+            produkId: produkAntasidaId,
+            noBatch: 'ANT-28A',
+            tglEd: now.add(const Duration(days: 600)),
+            hargaBeliPerSatuan: 2600,
+            createdBy: const Value(pemilikBudiId),
+            createdAt: now,
+            updatedAt: now,
+          ),
+          BatchsCompanion.insert(
+            id: bCtzExp,
+            outletId: defaultOutletId,
+            produkId: produkCetirizineId,
+            noBatch: 'CTZ-EXP',
+            tglEd: now.subtract(const Duration(days: 10)), // Sudah ED
+            hargaBeliPerSatuan: 4800,
+            createdBy: const Value(pemilikBudiId),
+            createdAt: now,
+            updatedAt: now,
+          ),
+          BatchsCompanion.insert(
+            id: bKasa,
+            outletId: defaultOutletId,
+            produkId: produkKasaSterilId,
+            noBatch: 'KASA-28A',
+            tglEd: now.add(const Duration(days: 650)),
+            hargaBeliPerSatuan: 6000,
+            createdBy: const Value(pemilikBudiId),
+            createdAt: now,
+            updatedAt: now,
+          ),
+        ]);
+
+        b.insertAll(db.mutasiStoks, <MutasiStoksCompanion>[
+          MutasiStoksCompanion.insert(
+            id: '00000000-0000-4000-8000-000000000111',
+            outletId: defaultOutletId,
+            batchId: bPcmNear,
+            produkId: produkParacetamolId,
+            jenis: JenisMutasiStok.terima.kode,
+            qty: 10,
+            refId: const Value(penerimaanDemoId),
+            keterangan: const Value('Saldo awal faktur FK-BSP-2026-1201'),
+            createdBy: const Value(pemilikBudiId),
+            createdAt: now.subtract(const Duration(hours: 3)),
+            updatedAt: now.subtract(const Duration(hours: 3)),
+          ),
+          MutasiStoksCompanion.insert(
+            id: '00000000-0000-4000-8000-000000000112',
+            outletId: defaultOutletId,
+            batchId: bPcmFar,
+            produkId: produkParacetamolId,
+            jenis: JenisMutasiStok.terima.kode,
+            qty: 20,
+            refId: const Value(penerimaanDemoId),
+            keterangan: const Value('Saldo awal faktur FK-BSP-2026-1201'),
+            createdBy: const Value(pemilikBudiId),
+            createdAt: now.subtract(const Duration(hours: 3)),
+            updatedAt: now.subtract(const Duration(hours: 3)),
+          ),
+          MutasiStoksCompanion.insert(
+            id: '00000000-0000-4000-8000-000000000113',
+            outletId: defaultOutletId,
+            batchId: bAmox,
+            produkId: produkAmoxicillinId,
+            jenis: JenisMutasiStok.terima.kode,
+            qty: 30,
+            refId: const Value(penerimaanDemoId),
+            keterangan: const Value('Saldo awal faktur FK-BSP-2026-1201'),
+            createdBy: const Value(pemilikBudiId),
+            createdAt: now.subtract(const Duration(hours: 3)),
+            updatedAt: now.subtract(const Duration(hours: 3)),
+          ),
+          MutasiStoksCompanion.insert(
+            id: '00000000-0000-4000-8000-000000000114',
+            outletId: defaultOutletId,
+            batchId: bVitC,
+            produkId: produkVitaminCId,
+            jenis: JenisMutasiStok.terima.kode,
+            qty: 4, // < stokMinimum 9 -> masuk Saran Belanja
+            keterangan: const Value('Saldo awal opname'),
+            createdBy: const Value(pemilikBudiId),
+            createdAt: now.subtract(const Duration(hours: 3)),
+            updatedAt: now.subtract(const Duration(hours: 3)),
+          ),
+          MutasiStoksCompanion.insert(
+            id: '00000000-0000-4000-8000-000000000115',
+            outletId: defaultOutletId,
+            batchId: bAntasida,
+            produkId: produkAntasidaId,
+            jenis: JenisMutasiStok.terima.kode,
+            qty: 26,
+            keterangan: const Value('Saldo awal opname'),
+            createdBy: const Value(pemilikBudiId),
+            createdAt: now.subtract(const Duration(hours: 3)),
+            updatedAt: now.subtract(const Duration(hours: 3)),
+          ),
+          MutasiStoksCompanion.insert(
+            id: '00000000-0000-4000-8000-000000000116',
+            outletId: defaultOutletId,
+            batchId: bCtzExp,
+            produkId: produkCetirizineId,
+            jenis: JenisMutasiStok.terima.kode,
+            qty: 6, // Sudah ED -> diblokir kasir & stok layak = 0 (< min 10)
+            keterangan: const Value('Batch karantina kedaluwarsa'),
+            createdBy: const Value(pemilikBudiId),
+            createdAt: now.subtract(const Duration(hours: 3)),
+            updatedAt: now.subtract(const Duration(hours: 3)),
+          ),
+          MutasiStoksCompanion.insert(
+            id: '00000000-0000-4000-8000-000000000117',
+            outletId: defaultOutletId,
+            batchId: bKasa,
+            produkId: produkKasaSterilId,
+            jenis: JenisMutasiStok.terima.kode,
+            qty: 4, // < stokMinimum 10 -> masuk Saran Belanja
+            keterangan: const Value('Saldo awal opname'),
+            createdBy: const Value(pemilikBudiId),
+            createdAt: now.subtract(const Duration(hours: 3)),
+            updatedAt: now.subtract(const Duration(hours: 3)),
+          ),
+        ]);
+      });
+
+      // Shift aktif pagi oleh Rina + 1 transaksi penjualan tunai hari ini
+      await db.into(db.shifts).insert(
+            ShiftsCompanion.insert(
+              id: shiftDemoId,
+              outletId: defaultOutletId,
+              penggunaBuka: pegawaiRinaId,
+              waktuBuka: now.subtract(const Duration(hours: 2)),
+              modalAwal: AppConstants.defaultModalLaciRupiah,
+              status: Value(StatusShift.buka.kode),
+              createdBy: const Value(pegawaiRinaId),
+              createdAt: now.subtract(const Duration(hours: 2)),
+              updatedAt: now.subtract(const Duration(hours: 2)),
+            ),
+          );
+
+      await db.into(db.penjualans).insert(
+            PenjualansCompanion.insert(
+              id: jualDemoId,
+              outletId: defaultOutletId,
+              shiftId: shiftDemoId,
+              noStruk: 'INV-DEMO-0001',
+              waktu: now.subtract(const Duration(minutes: 40)),
+              subtotal: 13000,
+              total: 13000,
+              metode: MetodePembayaran.tunai.kode,
+              dibayar: 20000,
+              kembali: const Value(7000),
+              status: Value(StatusPenjualan.selesai.kode),
+              createdBy: const Value(pegawaiRinaId),
+              createdAt: now.subtract(const Duration(minutes: 40)),
+              updatedAt: now.subtract(const Duration(minutes: 40)),
+            ),
+          );
+
+      await db.batch((Batch b) {
+        b.insertAll(db.penjualanItems, <PenjualanItemsCompanion>[
+          PenjualanItemsCompanion.insert(
+            id: '00000000-0000-4000-8000-000000000311',
+            outletId: defaultOutletId,
+            penjualanId: jualDemoId,
+            produkId: produkParacetamolId,
+            batchId: bPcmNear,
+            qty: 2,
+            harga: 5000,
+            hpp: 4200,
+            subtotal: 10000,
+            createdBy: const Value(pegawaiRinaId),
+            createdAt: now.subtract(const Duration(minutes: 40)),
+            updatedAt: now.subtract(const Duration(minutes: 40)),
+          ),
+          PenjualanItemsCompanion.insert(
+            id: '00000000-0000-4000-8000-000000000312',
+            outletId: defaultOutletId,
+            penjualanId: jualDemoId,
+            produkId: produkAntasidaId,
+            batchId: bAntasida,
+            qty: 1,
+            harga: 3000,
+            hpp: 2600,
+            subtotal: 3000,
+            createdBy: const Value(pegawaiRinaId),
+            createdAt: now.subtract(const Duration(minutes: 40)),
+            updatedAt: now.subtract(const Duration(minutes: 40)),
+          ),
+        ]);
+
+        b.insertAll(db.mutasiStoks, <MutasiStoksCompanion>[
+          MutasiStoksCompanion.insert(
+            id: '00000000-0000-4000-8000-000000000321',
+            outletId: defaultOutletId,
+            batchId: bPcmNear,
+            produkId: produkParacetamolId,
+            jenis: JenisMutasiStok.jual.kode,
+            qty: -2,
+            refId: const Value(jualDemoId),
+            keterangan: const Value('Penjualan INV-DEMO-0001'),
+            createdBy: const Value(pegawaiRinaId),
+            createdAt: now.subtract(const Duration(minutes: 40)),
+            updatedAt: now.subtract(const Duration(minutes: 40)),
+          ),
+          MutasiStoksCompanion.insert(
+            id: '00000000-0000-4000-8000-000000000322',
+            outletId: defaultOutletId,
+            batchId: bAntasida,
+            produkId: produkAntasidaId,
+            jenis: JenisMutasiStok.jual.kode,
+            qty: -1,
+            refId: const Value(jualDemoId),
+            keterangan: const Value('Penjualan INV-DEMO-0001'),
+            createdBy: const Value(pegawaiRinaId),
+            createdAt: now.subtract(const Duration(minutes: 40)),
+            updatedAt: now.subtract(const Duration(minutes: 40)),
+          ),
+        ]);
+      });
+    });
+  }
 }

@@ -4,7 +4,6 @@ import 'package:drift/drift.dart' hide Column;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:uuid/uuid.dart';
 
 import '../../../app/theme/app_tokens.dart';
 import '../../../app/widgets/tactile_surface.dart';
@@ -13,6 +12,7 @@ import '../../../core/db/app_database.dart';
 import '../../../core/providers/database_provider.dart';
 import '../../../core/utils/pin_hasher.dart';
 import '../../../core/utils/rupiah_utils.dart';
+import '../../persetujuan/providers/persetujuan_providers.dart';
 import '../providers/auth_providers.dart';
 
 /// Stream daftar permintaan `persetujuans` yang masih berstatus `'menunggu'`
@@ -51,7 +51,6 @@ class KelolaPenggunaScreen extends ConsumerStatefulWidget {
 }
 
 class _KelolaPenggunaScreenState extends ConsumerState<KelolaPenggunaScreen> {
-  static const Uuid _uuid = Uuid();
   static const double _twoColumnBreakpoint = 920.0;
 
   final Set<String> _busyUserIds = <String>{};
@@ -157,206 +156,24 @@ class _KelolaPenggunaScreenState extends ConsumerState<KelolaPenggunaScreen> {
       _busyPersetujuanIds.add(item.id);
     });
 
-    final db = ref.read(appDatabaseProvider);
-    final now = DateTime.now().toUtc();
     final parsedSnapshot = _decodeSnapshotMap(item.dataJson);
-    final targetName = parsedSnapshot['nama']?.toString() ?? 'Data Master';
+    final targetName = parsedSnapshot['nama']?.toString() ??
+        parsedSnapshot['no_po']?.toString() ??
+        parsedSnapshot['no_struk']?.toString() ??
+        'Permintaan';
 
     try {
-      await db.transaction(() async {
-        if (approveAndDelete) {
-          if (item.tabelTarget == 'produk') {
-            await (db.update(db.produks)
-                  ..where(
-                    (p) =>
-                        p.id.equals(item.refId) &
-                        p.outletId.equals(item.outletId) &
-                        p.deletedAt.isNull(),
-                  ))
-                .write(
-              ProduksCompanion(
-                deletedAt: Value(now),
-                updatedAt: Value(now),
-              ),
-            );
-
-            final softDeletePayload = <String, dynamic>{
-              'id': item.refId,
-              'outlet_id': item.outletId,
-              'deleted_at': now.toIso8601String(),
-              'updated_at': now.toIso8601String(),
-            };
-
-            await db.into(db.outboxs).insert(
-                  OutboxsCompanion.insert(
-                    id: _uuid.v4(),
-                    outletId: item.outletId,
-                    tabel: 'produk',
-                    recordId: item.refId,
-                    op: 'soft_delete',
-                    payloadJson: jsonEncode(softDeletePayload),
-                    percobaan: const Value(0),
-                    status: const Value('menunggu'),
-                    createdAt: now,
-                  ),
-                );
-
-            await db.into(db.logAktivitass).insert(
-                  LogAktivitassCompanion.insert(
-                    id: _uuid.v4(),
-                    outletId: item.outletId,
-                    penggunaId: ownerActor.id,
-                    aksi: 'setujui_hapus_produk',
-                    tabel: 'produk',
-                    refId: item.refId,
-                    sebelumJson: Value(item.dataJson),
-                    sesudahJson: Value(
-                      jsonEncode(<String, dynamic>{
-                        ...softDeletePayload,
-                        'persetujuan_id': item.id,
-                        'diputus_oleh': ownerActor.id,
-                      }),
-                    ),
-                    createdBy: Value(ownerActor.id),
-                    createdAt: now,
-                    updatedAt: now,
-                  ),
-                );
-          } else if (item.tabelTarget == 'supplier') {
-            await (db.update(db.suppliers)
-                  ..where(
-                    (s) =>
-                        s.id.equals(item.refId) &
-                        s.outletId.equals(item.outletId) &
-                        s.deletedAt.isNull(),
-                  ))
-                .write(
-              SuppliersCompanion(
-                deletedAt: Value(now),
-                updatedAt: Value(now),
-              ),
-            );
-
-            final softDeletePayload = <String, dynamic>{
-              'id': item.refId,
-              'outlet_id': item.outletId,
-              'deleted_at': now.toIso8601String(),
-              'updated_at': now.toIso8601String(),
-            };
-
-            await db.into(db.outboxs).insert(
-                  OutboxsCompanion.insert(
-                    id: _uuid.v4(),
-                    outletId: item.outletId,
-                    tabel: 'supplier',
-                    recordId: item.refId,
-                    op: 'soft_delete',
-                    payloadJson: jsonEncode(softDeletePayload),
-                    percobaan: const Value(0),
-                    status: const Value('menunggu'),
-                    createdAt: now,
-                  ),
-                );
-
-            await db.into(db.logAktivitass).insert(
-                  LogAktivitassCompanion.insert(
-                    id: _uuid.v4(),
-                    outletId: item.outletId,
-                    penggunaId: ownerActor.id,
-                    aksi: 'setujui_hapus_supplier',
-                    tabel: 'supplier',
-                    refId: item.refId,
-                    sebelumJson: Value(item.dataJson),
-                    sesudahJson: Value(
-                      jsonEncode(<String, dynamic>{
-                        ...softDeletePayload,
-                        'persetujuan_id': item.id,
-                        'diputus_oleh': ownerActor.id,
-                      }),
-                    ),
-                    createdBy: Value(ownerActor.id),
-                    createdAt: now,
-                    updatedAt: now,
-                  ),
-                );
-          }
-        }
-
-        final nextStatus = approveAndDelete
-            ? StatusPersetujuan.disetujui.kode
-            : StatusPersetujuan.ditolak.kode;
-
-        await (db.update(db.persetujuans)
-              ..where(
-                (p) =>
-                    p.id.equals(item.id) &
-                    p.outletId.equals(item.outletId),
-              ))
-            .write(
-          PersetujuansCompanion(
-            status: Value(nextStatus),
-            diputusOleh: Value(ownerActor.id),
-            diputusPada: Value(now),
-            metode: const Value('aplikasi'),
-            updatedAt: Value(now),
-          ),
-        );
-
-        final persetujuanPayload = <String, dynamic>{
-          'id': item.id,
-          'outlet_id': item.outletId,
-          'jenis': item.jenis,
-          'tabel_target': item.tabelTarget,
-          'ref_id': item.refId,
-          'data_json': parsedSnapshot,
-          'alasan': item.alasan,
-          'diminta_oleh': item.dimintaOleh,
-          'status': nextStatus,
-          'diputus_oleh': ownerActor.id,
-          'diputus_pada': now.toIso8601String(),
-          'metode': 'aplikasi',
-          'created_by': item.createdBy,
-          'created_at': item.createdAt.toUtc().toIso8601String(),
-          'updated_at': now.toIso8601String(),
-          'deleted_at': item.deletedAt?.toUtc().toIso8601String(),
-        };
-
-        await db.into(db.outboxs).insert(
-              OutboxsCompanion.insert(
-                id: _uuid.v4(),
-                outletId: item.outletId,
-                tabel: 'persetujuan',
-                recordId: item.id,
-                op: 'upsert',
-                payloadJson: jsonEncode(persetujuanPayload),
-                percobaan: const Value(0),
-                status: const Value('menunggu'),
-                createdAt: now,
-              ),
-            );
-
-        await db.into(db.logAktivitass).insert(
-              LogAktivitassCompanion.insert(
-                id: _uuid.v4(),
-                outletId: item.outletId,
-                penggunaId: ownerActor.id,
-                aksi: approveAndDelete
-                    ? 'setujui_persetujuan'
-                    : 'tolak_persetujuan',
-                tabel: 'persetujuan',
-                refId: item.id,
-                sesudahJson: Value(jsonEncode(persetujuanPayload)),
-                createdBy: Value(ownerActor.id),
-                createdAt: now,
-                updatedAt: now,
-              ),
-            );
-      });
+      await ref.read(persetujuanRepositoryProvider).putuskan(
+            outletId: item.outletId,
+            ownerActor: ownerActor,
+            item: item,
+            setujui: approveAndDelete,
+          );
 
       _showFeedback(
         approveAndDelete
-            ? 'Permintaan disetujui dan "$targetName" telah dihapus.'
-            : 'Permintaan hapus "$targetName" ditolak.',
+            ? 'Permintaan "$targetName" disetujui dan dijalankan.'
+            : 'Permintaan "$targetName" ditolak.',
       );
     } on Object {
       _showFeedback(

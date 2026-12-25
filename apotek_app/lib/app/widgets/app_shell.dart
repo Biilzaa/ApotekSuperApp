@@ -69,7 +69,7 @@ class AppShell extends ConsumerWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final isTablet = constraints.maxWidth >= AppTokens.tabletBreakpoint;
-        final isWideSingleRow = constraints.maxWidth >= 1220.0;
+        final isWideSingleRow = constraints.maxWidth >= 1440.0;
 
         if (isTablet) {
           return Scaffold(
@@ -216,9 +216,33 @@ class _TabletTopBar extends StatelessWidget {
   List<Widget> _buildNavTabs() {
     return <Widget>[
       _TopNavTabPill(
+        label: 'Dashboard',
+        isActive: isPathActive('/dashboard'),
+        onTap: () => onNavigate('/dashboard'),
+      ),
+      const SizedBox(width: 6),
+      _TopNavTabPill(
+        label: 'Kasir',
+        isActive: isPathActive('/kasir'),
+        onTap: () => onNavigate('/kasir'),
+      ),
+      const SizedBox(width: 6),
+      _TopNavTabPill(
         label: 'Katalog',
         isActive: isPathActive('/obat'),
         onTap: () => onNavigate('/obat'),
+      ),
+      const SizedBox(width: 6),
+      _TopNavTabPill(
+        label: 'Stok & ED',
+        isActive: isPathActive('/stok'),
+        onTap: () => onNavigate('/stok'),
+      ),
+      const SizedBox(width: 6),
+      _TopNavTabPill(
+        label: 'Pembelian',
+        isActive: isPathActive('/pembelian'),
+        onTap: () => onNavigate('/pembelian'),
       ),
       const SizedBox(width: 6),
       _TopNavTabPill(
@@ -228,24 +252,28 @@ class _TabletTopBar extends StatelessWidget {
       ),
       const SizedBox(width: 6),
       _TopNavTabPill(
-        label: 'Pengguna & PIN',
+        label: 'Kas & Shift',
+        isActive: isPathActive('/kas'),
+        onTap: () => onNavigate('/kas'),
+      ),
+      const SizedBox(width: 6),
+      _TopNavTabPill(
+        label: 'Persetujuan',
         badgeCount: pendingApprovalCount,
+        isActive: isPathActive('/persetujuan'),
+        onTap: () => onNavigate('/persetujuan'),
+      ),
+      const SizedBox(width: 6),
+      _TopNavTabPill(
+        label: 'Pengguna & PIN',
         isActive: isPathActive('/pengguna'),
         onTap: () => onNavigate('/pengguna'),
       ),
       const SizedBox(width: 6),
       _TopNavTabPill(
-        label: 'Stok & ED · Mg 2',
-        isActive: isPathActive('/roadmap/2'),
-        isRoadmap: true,
-        onTap: () => onNavigate('/roadmap/2'),
-      ),
-      const SizedBox(width: 6),
-      _TopNavTabPill(
-        label: 'Kasir · Mg 4',
-        isActive: isPathActive('/roadmap/4'),
-        isRoadmap: true,
-        onTap: () => onNavigate('/roadmap/4'),
+        label: 'Pengaturan',
+        isActive: isPathActive('/pengaturan'),
+        onTap: () => onNavigate('/pengaturan'),
       ),
     ];
   }
@@ -327,26 +355,22 @@ class _TopNavTabPill extends StatelessWidget {
     required this.isActive,
     required this.onTap,
     this.badgeCount = 0,
-    this.isRoadmap = false,
   });
 
   final String label;
   final bool isActive;
   final int badgeCount;
-  final bool isRoadmap;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final activeBg = isRoadmap ? AppTokens.butter : AppTokens.sky;
-
     return Semantics(
       button: true,
       selected: isActive,
       label: badgeCount > 0 ? '$label ($badgeCount menunggu)' : label,
       child: Container(
         decoration: BoxDecoration(
-          color: isActive ? activeBg : Colors.transparent,
+          color: isActive ? AppTokens.sky : Colors.transparent,
           borderRadius: BorderRadius.circular(12),
           border: isActive
               ? Border.all(
@@ -707,10 +731,110 @@ class _MobileTactileBottomBar extends StatelessWidget {
   final ValueChanged<String> onNavigate;
 
   int get _selectedIndex {
-    if (currentPath.startsWith('/supplier')) return 1;
-    if (currentPath.startsWith('/pengguna')) return 2;
-    if (currentPath.startsWith('/roadmap')) return 3;
-    return 0;
+    if (currentPath.startsWith('/dashboard')) return 0;
+    if (currentPath.startsWith('/kasir')) return 1;
+    if (currentPath.startsWith('/obat') || currentPath == '/') return 2;
+    if (currentPath.startsWith('/persetujuan')) return 3;
+    return 4;
+  }
+
+  void _openMoreSheet(BuildContext context) {
+    final items = <({String label, String subtitle, IconData icon, String path})>[
+      (
+        label: 'Stok, Kedaluwarsa & Opname',
+        subtitle: 'Kartu stok per batch, peringatan ED, stok opname',
+        icon: Icons.inventory_2_outlined,
+        path: '/stok',
+      ),
+      (
+        label: 'Pembelian PBF & Hutang',
+        subtitle: 'Saran belanja, PO WhatsApp, penerimaan faktur, hutang',
+        icon: Icons.shopping_bag_outlined,
+        path: '/pembelian',
+      ),
+      (
+        label: 'Kas Shift & Prive',
+        subtitle: 'Buka/tutup shift laci, pengeluaran, prive pemilik',
+        icon: Icons.account_balance_wallet_outlined,
+        path: '/kas',
+      ),
+      (
+        label: 'Master Supplier / PBF',
+        subtitle: 'Kontak WhatsApp sales & termin jatuh tempo',
+        icon: Icons.local_shipping_outlined,
+        path: '/supplier',
+      ),
+      (
+        label: 'Pengguna & PIN Petugas',
+        subtitle: 'Tambah pegawai, ganti PIN, aktif/nonaktif',
+        icon: Icons.badge_outlined,
+        path: '/pengguna',
+      ),
+      (
+        label: 'Pengaturan Parameter Apotek',
+        subtitle: 'Modal laci, batas diskon, margin golongan, ED',
+        icon: Icons.tune_rounded,
+        path: '/pengaturan',
+      ),
+    ];
+
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: AppTokens.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        side: BorderSide(color: AppTokens.ink, width: 2),
+      ),
+      builder: (ctx) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              const Text(
+                'Menu Modul Apotek',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                  color: AppTokens.ink,
+                ),
+              ),
+              const SizedBox(height: 10),
+              for (final item in items)
+                ListTile(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  tileColor: currentPath.startsWith(item.path)
+                      ? AppTokens.skySoft
+                      : null,
+                  leading: Icon(item.icon, color: AppTokens.ink),
+                  title: Text(
+                    item.label,
+                    style: const TextStyle(
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w800,
+                      color: AppTokens.ink,
+                    ),
+                  ),
+                  subtitle: Text(
+                    item.subtitle,
+                    style: const TextStyle(
+                      fontSize: 11.5,
+                      color: AppTokens.inkMuted,
+                    ),
+                  ),
+                  onTap: () {
+                    Navigator.of(ctx).pop();
+                    onNavigate(item.path);
+                  },
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   @override
@@ -727,48 +851,58 @@ class _MobileTactileBottomBar extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
           child: Row(
             children: <Widget>[
+              Expanded(
+                child: _MobileNavItem(
+                  label: 'Dashboard',
+                  icon: Icons.space_dashboard_outlined,
+                  activeIcon: Icons.space_dashboard_rounded,
+                  isActive: activeIdx == 0,
+                  onTap: () => onNavigate('/dashboard'),
+                ),
+              ),
+              const SizedBox(width: 4),
+              Expanded(
+                child: _MobileNavItem(
+                  label: 'Kasir',
+                  icon: Icons.point_of_sale_outlined,
+                  activeIcon: Icons.point_of_sale_rounded,
+                  isActive: activeIdx == 1,
+                  onTap: () => onNavigate('/kasir'),
+                ),
+              ),
+              const SizedBox(width: 4),
               Expanded(
                 child: _MobileNavItem(
                   label: 'Katalog',
                   icon: Icons.medication_outlined,
                   activeIcon: Icons.medication_rounded,
-                  isActive: activeIdx == 0,
+                  isActive: activeIdx == 2,
                   onTap: () => onNavigate('/obat'),
                 ),
               ),
               const SizedBox(width: 4),
               Expanded(
                 child: _MobileNavItem(
-                  label: 'Supplier',
-                  icon: Icons.local_shipping_outlined,
-                  activeIcon: Icons.local_shipping_rounded,
-                  isActive: activeIdx == 1,
-                  onTap: () => onNavigate('/supplier'),
-                ),
-              ),
-              const SizedBox(width: 4),
-              Expanded(
-                child: _MobileNavItem(
-                  label: 'Pengguna',
-                  icon: Icons.badge_outlined,
-                  activeIcon: Icons.badge_rounded,
+                  label: 'Izin',
+                  icon: Icons.verified_user_outlined,
+                  activeIcon: Icons.verified_user_rounded,
                   badgeCount: pendingApprovalCount,
-                  isActive: activeIdx == 2,
-                  onTap: () => onNavigate('/pengguna'),
+                  isActive: activeIdx == 3,
+                  onTap: () => onNavigate('/persetujuan'),
                 ),
               ),
               const SizedBox(width: 4),
               Expanded(
                 child: _MobileNavItem(
-                  label: 'Jadwal Modul',
-                  icon: Icons.event_note_outlined,
-                  activeIcon: Icons.event_note_rounded,
-                  isActive: activeIdx == 3,
+                  label: 'Menu',
+                  icon: Icons.grid_view_outlined,
+                  activeIcon: Icons.grid_view_rounded,
+                  isActive: activeIdx == 4,
                   activeFill: AppTokens.butter,
-                  onTap: () => onNavigate('/roadmap/2'),
+                  onTap: () => _openMoreSheet(context),
                 ),
               ),
             ],

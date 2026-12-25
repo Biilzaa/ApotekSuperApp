@@ -1395,8 +1395,10 @@ class _ProdukFormDialogState extends ConsumerState<ProdukFormDialog> {
           ),
           if (hargaJualAktif > 0) ...<Widget>[
             const SizedBox(height: 8),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              spacing: 12,
+              runSpacing: 4,
               children: <Widget>[
                 Text(
                   'Harga etalase: ${RupiahUtils.format(hargaJualAktif)} / $satuan',
@@ -1631,58 +1633,60 @@ class _GolonganChoiceChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: isSelected ? spec.badgeFill : spec.cardTint,
-      borderRadius: BorderRadius.circular(12),
-      child: InkWell(
-        onTap: onTap,
+    return Container(
+      decoration: BoxDecoration(
+        color: isSelected ? spec.badgeFill : spec.cardTint,
         borderRadius: BorderRadius.circular(12),
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 44),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: isSelected ? AppTokens.ink : spec.border,
-              width: isSelected ? AppTokens.tactileBorderWidth : 1.2,
-            ),
-            boxShadow: isSelected ? AppTokens.tactileShadowSm : null,
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                decoration: BoxDecoration(
-                  color: AppTokens.surface,
-                  borderRadius: BorderRadius.circular(6),
-                  border: Border.all(color: AppTokens.ink, width: 1.2),
-                ),
-                child: Text(
-                  spec.shortCode,
-                  style: AppTokens.tabularStyle(
-                    const TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w800,
-                      color: AppTokens.ink,
+        border: Border.all(
+          color: isSelected ? AppTokens.ink : spec.border,
+          width: isSelected ? AppTokens.tactileBorderWidth : 1.2,
+        ),
+        boxShadow: isSelected ? AppTokens.tactileShadowSm : null,
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(12),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 44),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: AppTokens.surface,
+                    borderRadius: BorderRadius.circular(6),
+                    border: Border.all(color: AppTokens.ink, width: 1.2),
+                  ),
+                  child: Text(
+                    spec.shortCode,
+                    style: AppTokens.tabularStyle(
+                      const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w800,
+                        color: AppTokens.ink,
+                      ),
                     ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 7),
-              Text(
-                golongan.label,
-                style: TextStyle(
-                  fontSize: 12.5,
-                  fontWeight: isSelected ? FontWeight.w800 : FontWeight.w700,
-                  color: AppTokens.ink,
+                const SizedBox(width: 7),
+                Text(
+                  golongan.label,
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    fontWeight: isSelected ? FontWeight.w800 : FontWeight.w700,
+                    color: AppTokens.ink,
+                  ),
                 ),
-              ),
-              if (isSelected) ...<Widget>[
-                const SizedBox(width: 5),
-                const Icon(Icons.check_rounded, size: 16, color: AppTokens.ink),
+                if (isSelected) ...<Widget>[
+                  const SizedBox(width: 5),
+                  const Icon(Icons.check_rounded, size: 16, color: AppTokens.ink),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ),
@@ -1781,44 +1785,46 @@ class _TactileActionButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final enabled = onTap != null;
-    return Material(
-      color: enabled ? backgroundColor : AppTokens.canvasSubtle,
-      borderRadius: BorderRadius.circular(12),
-      child: InkWell(
-        onTap: onTap,
+    return Container(
+      decoration: BoxDecoration(
+        color: enabled ? backgroundColor : AppTokens.canvasSubtle,
         borderRadius: BorderRadius.circular(12),
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 46),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: enabled ? AppTokens.ink : AppTokens.borderSubtle,
-              width: AppTokens.tactileBorderWidth,
-            ),
-            boxShadow: enabled ? AppTokens.tactileShadowSm : null,
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              if (icon != null) ...<Widget>[
-                Icon(
-                  icon,
-                  size: 18,
-                  color: enabled ? AppTokens.ink : AppTokens.inkMuted,
+        border: Border.all(
+          color: enabled ? AppTokens.ink : AppTokens.borderSubtle,
+          width: AppTokens.tactileBorderWidth,
+        ),
+        boxShadow: enabled ? AppTokens.tactileShadowSm : null,
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(12),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 46),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: <Widget>[
+                if (icon != null) ...<Widget>[
+                  Icon(
+                    icon,
+                    size: 18,
+                    color: enabled ? AppTokens.ink : AppTokens.inkMuted,
+                  ),
+                  const SizedBox(width: 6),
+                ],
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                    color: enabled ? AppTokens.ink : AppTokens.inkMuted,
+                  ),
                 ),
-                const SizedBox(width: 6),
               ],
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w800,
-                  color: enabled ? AppTokens.ink : AppTokens.inkMuted,
-                ),
-              ),
-            ],
+            ),
           ),
         ),
       ),

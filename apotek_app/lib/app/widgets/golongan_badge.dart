@@ -203,13 +203,17 @@ class GolonganBadge extends StatelessWidget {
               color: AppTokens.ink,
             ),
           const SizedBox(width: 6),
-          Text(
-            golongan.label,
-            style: TextStyle(
-              fontSize: fontSize,
-              fontWeight: FontWeight.w800,
-              color: AppTokens.ink,
-              height: 1.2,
+          Flexible(
+            child: Text(
+              golongan.label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: fontSize,
+                fontWeight: FontWeight.w800,
+                color: AppTokens.ink,
+                height: 1.2,
+              ),
             ),
           ),
         ],
@@ -273,14 +277,18 @@ class WajibResepBadge extends StatelessWidget {
             color: Colors.white,
           ),
           const SizedBox(width: 4),
-          Text(
-            'WAJIB RESEP',
-            style: TextStyle(
-              fontSize: fontSize,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.3,
-              color: Colors.white,
-              height: 1.15,
+          Flexible(
+            child: Text(
+              'WAJIB RESEP',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: fontSize,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 0.3,
+                color: Colors.white,
+                height: 1.15,
+              ),
             ),
           ),
         ],

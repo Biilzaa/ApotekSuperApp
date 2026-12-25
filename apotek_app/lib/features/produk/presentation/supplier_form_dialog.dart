@@ -504,51 +504,53 @@ class _SupplierFormDialogState extends ConsumerState<SupplierFormDialog> {
                             final label = hari == 0
                                 ? 'Tunai (0 Hari)'
                                 : 'Tempo $hari Hari';
-                            return Material(
-                              color: isSelected
-                                  ? (hari == 0
-                                        ? AppTokens.mint
-                                        : AppTokens.butter)
-                                  : AppTokens.surface,
-                              borderRadius: BorderRadius.circular(10),
-                              child: InkWell(
-                                onTap: () {
-                                  setState(() {
-                                    _terminHariController.text = hari
-                                        .toString();
-                                    _errorMessage = null;
-                                  });
-                                },
+                            return Container(
+                              decoration: BoxDecoration(
+                                color: isSelected
+                                    ? (hari == 0
+                                          ? AppTokens.mint
+                                          : AppTokens.butter)
+                                    : AppTokens.surface,
                                 borderRadius: BorderRadius.circular(10),
-                                child: Container(
-                                  constraints: const BoxConstraints(
-                                    minHeight: 40,
-                                  ),
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 12,
-                                    vertical: 8,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(10),
-                                    border: Border.all(
-                                      color: AppTokens.ink,
-                                      width: isSelected
-                                          ? AppTokens.tactileBorderWidth
-                                          : 1.2,
+                                border: Border.all(
+                                  color: AppTokens.ink,
+                                  width: isSelected
+                                      ? AppTokens.tactileBorderWidth
+                                      : 1.2,
+                                ),
+                                boxShadow: isSelected
+                                    ? AppTokens.tactileShadowSm
+                                    : null,
+                              ),
+                              child: Material(
+                                type: MaterialType.transparency,
+                                child: InkWell(
+                                  onTap: () {
+                                    setState(() {
+                                      _terminHariController.text = hari
+                                          .toString();
+                                      _errorMessage = null;
+                                    });
+                                  },
+                                  borderRadius: BorderRadius.circular(10),
+                                  child: Container(
+                                    constraints: const BoxConstraints(
+                                      minHeight: 40,
                                     ),
-                                    boxShadow: isSelected
-                                        ? AppTokens.tactileShadowSm
-                                        : null,
-                                  ),
-                                  child: Text(
-                                    label,
-                                    style: AppTokens.tabularStyle(
-                                      TextStyle(
-                                        fontSize: 12,
-                                        fontWeight: isSelected
-                                            ? FontWeight.w800
-                                            : FontWeight.w700,
-                                        color: AppTokens.ink,
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 12,
+                                      vertical: 8,
+                                    ),
+                                    child: Text(
+                                      label,
+                                      style: AppTokens.tabularStyle(
+                                        TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: isSelected
+                                              ? FontWeight.w800
+                                              : FontWeight.w700,
+                                          color: AppTokens.ink,
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -784,44 +786,46 @@ class _DialogTactileButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final enabled = onTap != null;
-    return Material(
-      color: enabled ? backgroundColor : AppTokens.canvasSubtle,
-      borderRadius: BorderRadius.circular(12),
-      child: InkWell(
-        onTap: onTap,
+    return Container(
+      decoration: BoxDecoration(
+        color: enabled ? backgroundColor : AppTokens.canvasSubtle,
         borderRadius: BorderRadius.circular(12),
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 46),
-          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: enabled ? AppTokens.ink : AppTokens.borderSubtle,
-              width: AppTokens.tactileBorderWidth,
-            ),
-            boxShadow: enabled ? AppTokens.tactileShadowSm : null,
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              if (icon != null) ...<Widget>[
-                Icon(
-                  icon,
-                  size: 18,
-                  color: enabled ? AppTokens.ink : AppTokens.inkMuted,
+        border: Border.all(
+          color: enabled ? AppTokens.ink : AppTokens.borderSubtle,
+          width: AppTokens.tactileBorderWidth,
+        ),
+        boxShadow: enabled ? AppTokens.tactileShadowSm : null,
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(12),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 46),
+            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: <Widget>[
+                if (icon != null) ...<Widget>[
+                  Icon(
+                    icon,
+                    size: 18,
+                    color: enabled ? AppTokens.ink : AppTokens.inkMuted,
+                  ),
+                  const SizedBox(width: 6),
+                ],
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                    color: enabled ? AppTokens.ink : AppTokens.inkMuted,
+                  ),
                 ),
-                const SizedBox(width: 6),
               ],
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w800,
-                  color: enabled ? AppTokens.ink : AppTokens.inkMuted,
-                ),
-              ),
-            ],
+            ),
           ),
         ),
       ),

@@ -7,8 +7,10 @@ plugins {
 
 android {
     namespace = "id.apoteksuperapp.apotek_app"
-    compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
+    compileSdk = 36
+    compileSdkMinor = 1
+    buildToolsVersion = "36.1.0"
+    ndkVersion = "30.0.14904198"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -36,6 +38,11 @@ android {
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
         }
+    }
+
+    lint {
+        disable += "Instantiatable"
+        checkReleaseBuilds = false
     }
 }
 

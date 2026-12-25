@@ -128,4 +128,172 @@ enum StatusPersetujuan {
 
   final String kode;
   final String label;
+
+  static StatusPersetujuan fromKode(String raw) {
+    for (final s in StatusPersetujuan.values) {
+      if (s.kode == raw) return s;
+    }
+    return StatusPersetujuan.menunggu;
+  }
+}
+
+/// Kategori pengeluaran kas/rekening termasuk Prive pemilik (`rancangan_dan_sop.md` Bab 4.1).
+enum KategoriPengeluaran {
+  belanjaPbf('belanja_pbf', 'Belanja PBF'),
+  gaji('gaji', 'Gaji Pegawai'),
+  listrikAir('listrik_air', 'Listrik & Air'),
+  sewa('sewa', 'Sewa Tempat'),
+  atk('atk', 'ATK & Perlengkapan'),
+  perawatan('perawatan', 'Perawatan & Perbaikan'),
+  prive('prive', 'Prive Pemilik'),
+  lainnya('lainnya', 'Lain-lain');
+
+  const KategoriPengeluaran(this.kode, this.label);
+
+  final String kode;
+  final String label;
+
+  bool get isPrive => this == KategoriPengeluaran.prive;
+
+  static KategoriPengeluaran fromKode(String raw) {
+    for (final k in KategoriPengeluaran.values) {
+      if (k.kode == raw) return k;
+    }
+    return KategoriPengeluaran.lainnya;
+  }
+}
+
+/// Sumber dana pengeluaran (`laci` kasir shift atau `rekening` bank/transfer).
+enum SumberKas {
+  laci('laci', 'Kas Laci Shift'),
+  rekening('rekening', 'Rekening / Transfer');
+
+  const SumberKas(this.kode, this.label);
+
+  final String kode;
+  final String label;
+
+  static SumberKas fromKode(String raw) {
+    for (final s in SumberKas.values) {
+      if (s.kode == raw) return s;
+    }
+    return SumberKas.laci;
+  }
+}
+
+/// Metode pembayaran kasir penjualan (`tunai` atau `qris`).
+enum MetodePembayaran {
+  tunai('tunai', 'Tunai'),
+  qris('qris', 'QRIS');
+
+  const MetodePembayaran(this.kode, this.label);
+
+  final String kode;
+  final String label;
+
+  static MetodePembayaran fromKode(String raw) {
+    for (final m in MetodePembayaran.values) {
+      if (m.kode == raw) return m;
+    }
+    return MetodePembayaran.tunai;
+  }
+}
+
+/// Jenis pembayaran faktur penerimaan PBF (`tunai` atau `tempo`).
+enum JenisBayarPenerimaan {
+  tunai('tunai', 'Tunai / COD'),
+  tempo('tempo', 'Faktur Tempo');
+
+  const JenisBayarPenerimaan(this.kode, this.label);
+
+  final String kode;
+  final String label;
+
+  static JenisBayarPenerimaan fromKode(String raw) {
+    for (final j in JenisBayarPenerimaan.values) {
+      if (j.kode == raw) return j;
+    }
+    return JenisBayarPenerimaan.tempo;
+  }
+}
+
+/// Status Purchase Order (Surat Pesanan ke PBF).
+enum StatusPurchaseOrder {
+  menungguPersetujuan('menunggu_persetujuan', 'Menunggu Persetujuan'),
+  disetujui('disetujui', 'Disetujui Pemilik'),
+  dikirimWa('dikirim_wa', 'Terkirim ke PBF'),
+  selesai('selesai', 'Selesai Diterima'),
+  ditolak('ditolak', 'Ditolak');
+
+  const StatusPurchaseOrder(this.kode, this.label);
+
+  final String kode;
+  final String label;
+
+  static StatusPurchaseOrder fromKode(String raw) {
+    for (final s in StatusPurchaseOrder.values) {
+      if (s.kode == raw) return s;
+    }
+    return StatusPurchaseOrder.menungguPersetujuan;
+  }
+}
+
+/// Status hutang faktur PBF.
+enum StatusHutang {
+  belumLunas('belum_lunas', 'Belum Lunas'),
+  lunas('lunas', 'Lunas');
+
+  const StatusHutang(this.kode, this.label);
+
+  final String kode;
+  final String label;
+
+  static StatusHutang fromKode(String raw) {
+    for (final s in StatusHutang.values) {
+      if (s.kode == raw) return s;
+    }
+    return StatusHutang.belumLunas;
+  }
+}
+
+/// Status shift kasir.
+enum StatusShift {
+  buka('buka', 'Sedang Buka'),
+  tutup('tutup', 'Sudah Tutup');
+
+  const StatusShift(this.kode, this.label);
+
+  final String kode;
+  final String label;
+}
+
+/// Status transaksi penjualan kasir.
+enum StatusPenjualan {
+  selesai('selesai', 'Selesai'),
+  dibatalkan('dibatalkan', 'Dibatalkan');
+
+  const StatusPenjualan(this.kode, this.label);
+
+  final String kode;
+  final String label;
+}
+
+/// Status sesi stok opname.
+enum StatusStokOpname {
+  draft('draft', 'Draft Hitung'),
+  menungguPersetujuan('menunggu_persetujuan', 'Menunggu Persetujuan'),
+  disetujui('disetujui', 'Disetujui & Disesuaikan'),
+  ditolak('ditolak', 'Ditolak');
+
+  const StatusStokOpname(this.kode, this.label);
+
+  final String kode;
+  final String label;
+
+  static StatusStokOpname fromKode(String raw) {
+    for (final s in StatusStokOpname.values) {
+      if (s.kode == raw) return s;
+    }
+    return StatusStokOpname.draft;
+  }
 }
